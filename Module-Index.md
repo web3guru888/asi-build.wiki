@@ -1,6 +1,6 @@
 # Module Index
 
-All 28 modules in `src/asi_build/`. Status legend:
+All 29 modules in `src/asi_build/`. Status legend:
 
 - 🟢 **Implemented** — Core algorithms present, tested, documented
 - 🟡 **Structural** — Framework and interfaces defined; full backends pending
@@ -76,7 +76,7 @@ All 28 modules in `src/asi_build/`. Status legend:
 | `agi_communication` | 🟡 | AGI communication protocols | ~4,267 | `src/asi_build/agi_communication/` |
 | `agi_economics` | 🟡 | AGI economics: algorithms, DeFi, tokenomics | ~7,741 | `src/asi_build/agi_economics/` |
 | `agi_reproducibility` | 🟡 | Experiment tracking, PLN validation, reproducibility | ~7,926 | `src/asi_build/agi_reproducibility/` |
-| `rings` | 🔬 | Rings Network integration (just started — experimental) | — | `src/asi_build/rings/` |
+| `rings` | 🔬 | Rings Network P2P integration: async SDK wrapper, DID auth, reputation scoring | ~1,951 | `src/asi_build/rings/` |
 
 ---
 
