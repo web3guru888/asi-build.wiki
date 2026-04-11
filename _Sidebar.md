@@ -1,0 +1,47 @@
+## ASI:BUILD Wiki
+
+**[🏠 Home](Home)**
+
+---
+
+### Getting Started
+- [Installation & Setup](Getting-Started)
+- [Your First Module](Getting-Started#your-first-module)
+- [Common Issues](Getting-Started#common-issues)
+
+---
+
+### Architecture
+- [System Overview](Architecture)
+- [Cognitive Blackboard](Cognitive-Blackboard)
+  - [API Reference](Cognitive-Blackboard#api-reference)
+  - [EventBus](Cognitive-Blackboard#eventbus)
+  - [Entry Lifecycle](Cognitive-Blackboard#entry-lifecycle)
+- [Layered Design](Architecture#layered-cognitive-architecture)
+
+---
+
+### Modules
+- [Module Index (all 29)](Module-Index)
+- [Rings Network](Module-Index#rings-network)
+- [Consciousness](Module-Index#consciousness)
+- [Reasoning](Module-Index#reasoning)
+- [Safety](Module-Index#safety)
+
+---
+
+### Development
+- [Roadmap](Roadmap)
+  - [Phase 1 ✓](Roadmap#phase-1)
+  - [Phase 2 ✓](Roadmap#phase-2)
+  - [Phase 3 →](Roadmap#phase-3)
+  - [Phase 4](Roadmap#phase-4)
+- [Contributing Guide](Contributing)
+- [Research Notes](Research-Notes)
+
+---
+
+### Community
+- [Discussions](https://github.com/web3guru888/asi-build/discussions)
+- [Issues](https://github.com/web3guru888/asi-build/issues)
+- [Releases](https://github.com/web3guru888/asi-build/releases)
