@@ -37,6 +37,7 @@
   - [Phase 3 →](Roadmap#phase-3)
   - [Phase 4](Roadmap#phase-4)
 - [Contributing Guide](Contributing)
+- [Testing Strategy](Testing-Strategy)
 - [Research Notes](Research-Notes)
 - [Troubleshooting](Troubleshooting)
 
