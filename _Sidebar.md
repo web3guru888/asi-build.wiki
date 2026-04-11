@@ -38,6 +38,7 @@
   - [Phase 4](Roadmap#phase-4)
 - [Contributing Guide](Contributing)
 - [Research Notes](Research-Notes)
+- [Troubleshooting](Troubleshooting)
 
 ---
 
