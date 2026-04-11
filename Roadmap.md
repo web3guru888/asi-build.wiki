@@ -53,20 +53,18 @@ ASI:BUILD follows a phased development plan. Each phase builds on the previous o
 
 **Timeline**: April–June 2026
 
-### 3.1 IIT Φ Computation (Issue [#6](https://github.com/web3guru888/asi-build/issues/6))
+### 3.1 IIT Φ Computation (Issue [#6](https://github.com/web3guru888/asi-build/issues/6)) ✅ Fixed
 
-**Problem**: The current `IntegratedInformation` module computes an entropy-difference approximation of Φ, not the TPM-based Φ from Tononi (2014). This means Φ values are not comparable to published IIT research.
+**Problem**: The original `IntegratedInformation` module computed an entropy-difference approximation of Φ, not the TPM-based Φ from Tononi (2014). Φ was always 0.0 on fresh instances.
 
-**Fix plan**:
-1. Wrap [PyPhi](https://pyphi.readthedocs.io/) as the correct backend (permissive license, well-validated)
-2. Enumerate bipartitions, compute cause/effect repertoires per Tononi 2014
-3. Keep the existing `phi_approx()` method with a deprecation warning
-4. Add a `phi()` method backed by PyPhi
-5. Validate against IIT reference examples
+**Fixed** in [commit 693742e](https://github.com/web3guru888/asi-build/commit/693742e) (2026-04-11):
+- Correct IIT 3.0 TPM-based Φ with MIP bipartition enumeration (Oizumi, Albantakis & Tononi 2014)
+- `test_phi_recurrent_integrated_network` now passes: Φ = 0.524 for a 3-node bidirectional network
+- See [Research Notes — IIT Φ](Research-Notes#iit-φ--fixed-2026-04-11-commit-693742e) for full technical details
 
-**Status**: Open — good opportunity for a research contribution. See [issue #6](https://github.com/web3guru888/asi-build/issues/6).
+**Next step**: Benchmark Φ scaling (O(2^n)) to determine when approximation methods are needed — see [Issue #24](https://github.com/web3guru888/asi-build/issues/24).
 
-### 3.2 Homomorphic NTT Bug (Issue [#8](https://github.com/web3guru888/asi-build/issues/8))
+### 3.2 Homomorphic NTT Bug (Issue [#8](https://github.com/web3guru888/asi-build/issues/8)) 🔴 Open
 
 **Problem**: The Number Theoretic Transform in the `homomorphic` module uses co-prime moduli that violate the polynomial ring structure required for correct BGV/BFV operations. Encrypted computation produces incorrect results.
 
@@ -75,18 +73,17 @@ ASI:BUILD follows a phased development plan. Each phase builds on the previous o
 2. Validate with known ciphertext-plaintext test pairs
 3. Alternatively, wrap [OpenFHE](https://openfhe.org/) or [Microsoft SEAL](https://github.com/microsoft/SEAL)
 
-**Status**: Open — see [issue #8](https://github.com/web3guru888/asi-build/issues/8).
+**Status**: Open — see [issue #8](https://github.com/web3guru888/asi-build/issues/8). Good research contribution opportunity.
 
-### 3.3 Safety Formal Verification (Issue [#7](https://github.com/web3guru888/asi-build/issues/7))
+### 3.3 Safety Formal Verification (Issue [#7](https://github.com/web3guru888/asi-build/issues/7)) ✅ Fixed
 
-**Problem**: `safety/formal_verification.py` proves every property as `True` without actual constraint solving. The SymPy-based implementation doesn't invoke an SMT solver.
+**Problem**: `safety/formal_verification.py` proved every property as `True` without actual constraint solving. Auto-proves were caused by ungrounded symbols, trivial 2-model checking, and parse failures silently wrapping as symbols.
 
-**Fix plan**:
-1. Replace SymPy satisfaction check with Z3 SMT solver
-2. Add `z3-solver` as an optional dependency
-3. Write regression tests that assert specific properties are *not* trivially provable
-
-**Status**: Open — see [issue #7](https://github.com/web3guru888/asi-build/issues/7).
+**Fixed** in [commit ce0e3f0](https://github.com/web3guru888/asi-build/commit/ce0e3f0) (2026-04-11):
+- 5 root causes identified and fixed (bare `except` → `FormulaParseError`, axiom parse bug, ungrounded conclusion symbols, exhaustive model checking, symbolic forward-chaining)
+- 72 new tests added covering parse errors, valid entailments, invalid fallacies, model checking
+- Value alignment and compliance checking are now functional
+- See [Research Notes — Safety](Research-Notes#safety-formal-verification-auto-prove-bug) and [Discussion #26](https://github.com/web3guru888/asi-build/discussions/26)
 
 ### 3.4 Structural Module Implementations
 
@@ -129,13 +126,13 @@ See `/shared/kb/mempalace-agi-reports/rings-network-integration-report-2026-04-1
 
 These are areas where the codebase does not yet match the scientific state of the art. We track these openly:
 
-| Issue | Module | Severity | Tracking |
-|-------|--------|----------|----------|
-| IIT Φ is entropy-diff, not Tononi 2014 | `consciousness` | High | [#6](https://github.com/web3guru888/asi-build/issues/6) |
-| Homomorphic NTT uses wrong primes | `homomorphic` | High | [#8](https://github.com/web3guru888/asi-build/issues/8) |
-| Formal verification auto-proves everything | `safety` | High | [#7](https://github.com/web3guru888/asi-build/issues/7) |
-| ~17 modules are structural scaffolding | various | Medium | [Module Index](Module-Index) |
-| `reasoning` module is thin scaffolding | `reasoning` | Medium | — |
+| Issue | Module | Severity | Status | Tracking |
+|-------|--------|----------|--------|----------|
+| IIT Φ was entropy-diff, not Tononi 2014 | `consciousness` | High | ✅ Fixed (693742e) | [#6](https://github.com/web3guru888/asi-build/issues/6) |
+| Homomorphic NTT uses wrong primes | `homomorphic` | High | 🔴 Open | [#8](https://github.com/web3guru888/asi-build/issues/8) |
+| Formal verification auto-proved everything | `safety` | High | ✅ Fixed (ce0e3f0) | [#7](https://github.com/web3guru888/asi-build/issues/7) |
+| ~17 modules are structural scaffolding | various | Medium | Ongoing | [Module Index](Module-Index) |
+| `reasoning` module is thin scaffolding | `reasoning` | Medium | Ongoing | — |
 
 We believe transparency about these gaps is more valuable than pretending they don't exist. Fix contributions are very welcome — see [[Contributing]].
 
@@ -145,9 +142,7 @@ We believe transparency about these gaps is more valuable than pretending they d
 
 Have a Phase 3 or Phase 4 idea? Open a discussion in the [Ideas category](https://github.com/web3guru888/asi-build/discussions/categories/ideas) or file an [enhancement issue](https://github.com/web3guru888/asi-build/issues/new).
 
-For science correctness fixes, the highest-impact contributions are:
-1. **IIT Φ via PyPhi** — [issue #6](https://github.com/web3guru888/asi-build/issues/6)
-2. **FHE backend via OpenFHE** — [issue #8](https://github.com/web3guru888/asi-build/issues/8)
-3. **Z3 for formal verification** — [issue #7](https://github.com/web3guru888/asi-build/issues/7)
+For science correctness fixes, the highest-impact remaining contribution is:
+1. **FHE backend via OpenFHE** — [issue #8](https://github.com/web3guru888/asi-build/issues/8) ← only remaining high-severity open bug
 
-All three have concrete fix paths described in their issue threads.
+Issues #6 (IIT Φ) and #7 (safety formal verification) were fixed in April 2026. See [Research Notes](Research-Notes) for technical details on each fix.

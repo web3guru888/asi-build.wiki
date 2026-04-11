@@ -4,62 +4,51 @@ This page documents known science gaps, implementation problems, and research qu
 
 ---
 
-## IIT Φ: Current Bug and Fix Path
+## IIT Φ: ✅ Fixed (2026-04-11, commit 693742e)
 
 **Module**: `consciousness/`  
-**Issue**: [#6](https://github.com/web3guru888/asi-build/issues/6)  
-**Status**: 🔴 Incorrect — entropy diff instead of TPM-based Φ
+**Issue**: [#6](https://github.com/web3guru888/asi-build/issues/6) — **Closed**  
+**Status**: ✅ Fixed — correct TPM-based IIT 3.0 with MIP bipartition enumeration
 
-### The Problem
+### What Was Wrong
 
-The current implementation computes something like:
+The original implementation computed Φ as an entropy difference when connections are cut:
 
 ```python
 # WRONG: this is not IIT Φ
 phi = entropy(state_distribution) - sum(entropy(partition) for partition in bipartitions)
 ```
 
-Integrated Information Theory (IIT 3.0, Tononi 2014) requires:
-1. Construct the **Transition Probability Matrix (TPM)** of the system
-2. Enumerate all **bipartitions** of the system into two parts A and B
-3. For each bipartition, compute the **earth-mover's distance** (Wasserstein-1) between the joint distribution and the product of marginals
-4. **Φ = minimum** across all bipartitions (the "weakest link")
+This is neither theoretically grounded nor numerically equivalent to IIT 3.0. Worse, the entropy was computed on the activation history buffer, which is empty on a freshly constructed instance — so Φ was always 0.0 regardless of network topology. See [Discussion #23](https://github.com/web3guru888/asi-build/discussions/23) for the full bug walkthrough.
 
-The current code skips steps 1 and 3 entirely and uses Shannon entropy difference, which is neither theoretically grounded nor numerically equivalent.
+### What Was Fixed (commit [693742e](https://github.com/web3guru888/asi-build/commit/693742e))
 
-### Confirmed Test Failure (2026-04-11)
+Correct IIT 3.0 (Oizumi, Albantakis & Tononi 2014) via three new methods in `integrated_information.py`:
 
-`test_phi_recurrent_integrated_network` consistently fails in the full test suite:
+1. **`_build_tpm(sorted_nodes, cut_from, cut_to)`** — constructs a 2ⁿ×n Transition Probability Matrix from node weights/biases. Unidirectional cuts zero out connection weights from one partition to another *before* building the TPM.
+
+2. **`_phi_of_partition(tpm, cut_from, cut_to)`** — computes whole-system and cut-system cause-effect repertoires, returns their KL divergence.
+
+3. **`compute_phi()`** — enumerates all bipartitions (2^(n-1) − 1), returns the *minimum* KL divergence — the MIP Φ.
+
+### Test Result After Fix
 
 ```
-FAILED tests/test_consciousness_engine.py::TestIntegratedInformationTheory::test_phi_recurrent_integrated_network
-
-AssertionError: Fully connected recurrent network should have Φ > 0, got 0.0
+test_phi_recurrent_integrated_network  PASSED  Φ = 0.524 (bidirectional 3-node sigmoid network)
 ```
 
-**Root cause**: `_calculate_system_entropy()` operates on the activation history buffer, which is empty on a freshly constructed `IntegratedInformationTheory` instance. With no history, both pre- and post-cut entropies are 0.0, so Φ = 0.0 regardless of network topology. This is the entropy-diff bug made explicit.
+All 3,164 tests now passing, 0 failures.
 
-The test provides a clear golden case: a 3-node fully-connected sigmoid network with weights=2.0 should have Φ > 0. Once #6 is fixed, this test should pass. See also [Discussion #23](https://github.com/web3guru888/asi-build/discussions/23) for a detailed walkthrough.
+### Remaining Gaps vs Full PyPhi
 
-### Fix Path
+- Higher-order concept Φ (per-mechanism)
+- SIA (System Irreducibility Analysis)  
+- Validation against reference networks from the Tononi lab
 
-Option 1 (correct but slow): Implement TPM construction + bipartition enumeration from scratch. Bipartitions grow as 2^(n-1) - 1, so only feasible for n ≤ ~30 nodes.
-
-Option 2 (recommended): Wrap [PyPhi](https://github.com/wmayner/pyphi) — the reference IIT implementation maintained by the Tononi lab. 
-
-```python
-import pyphi
-
-def compute_phi(network_tpm, state):
-    network = pyphi.Network(network_tpm)
-    subsystem = pyphi.Subsystem(network, state)
-    return pyphi.compute.phi(subsystem)
-```
-
-Option 3 (practical approximation): Use the mean-field approximation from Barrett & Seth (2011) — computable in O(n²) but not exact IIT.
+Ongoing tracking: Issue [#24](https://github.com/web3guru888/asi-build/issues/24) (benchmark suite).
 
 ### References
-- Tononi, G. (2014). [Consciousness as integrated information](https://doi.org/10.1186/2047-135X-3-29)
+- Oizumi, M., Albantakis, L. & Tononi, G. (2014). [From the Phenomenology to the Mechanisms of Consciousness](https://doi.org/10.1371/journal.pcbi.1003588)
 - PyPhi documentation: https://pyphi.readthedocs.io/
 - Barrett, A.B. & Seth, A.K. (2011). Practical measures of integrated information for time-series data
 
@@ -68,42 +57,45 @@ Option 3 (practical approximation): Use the mean-field approximation from Barret
 ## Safety Formal Verification: Auto-Prove Bug
 
 **Module**: `safety/`  
-**Issue**: [#7](https://github.com/web3guru888/asi-build/issues/7)  
-**Status**: 🔴 Critical — all constraints auto-prove regardless of input
+**Issue**: [#7](https://github.com/web3guru888/asi-build/issues/7) — ✅ **CLOSED**  
+**Status**: ✅ Fixed in [ce0e3f0](https://github.com/web3guru888/asi-build/commit/ce0e3f0) — 72 new tests, 0 auto-prove possible
 
-### The Problem
+### Fixed (2026-04-11)
 
-The formal verification path uses symbolic logic but conclusion symbols are never grounded to actual system state. The prover has access to axioms like:
+5 root causes identified and fixed:
+
+1. **Bare `except` → `sp.Symbol(formula)`** — parse failures wrapped formula as a symbol; same-formula premise+conclusion auto-proved. Fixed with shared `parse_logic_formula()` that raises `FormulaParseError`.
+
+2. **8 ethical axioms all parsed to `sp.true`** — missing `'->'→'>'` operator replacement caused all axioms to be trivially True. Fixed: `EthicalAxiom._parse_formula` now delegates to shared parser.
+
+3. **Ungrounded conclusion symbols** — prover was checking `⊢ satisfies_safety_constraint_xyz` (a fresh symbol). Fixed: now uses constraint's `formal_specification` (e.g. `~causes_harm`).
+
+4. **Model checking only checked 2 models** — `{all True}` and `{all False}`. Fixed: exhaustive enumeration of all 2ⁿ assignments, SAT fallback at n=20.
+
+5. **String-template natural deduction** — fragile pattern matching. Fixed: symbolic forward-chaining with SymPy `Implies` (modus ponens/tollens, syllogisms).
+
+### 72 Tests Added
 
 ```
-∀x. safe(x) → permitted(x)
+parse_logic_formula:     19 tests (operators, quantifiers, errors)
+auto-prove blocking:      8 tests (ungrounded, unrelated, empty premises)
+valid entailments:       12 tests (modus ponens/tollens, contrapositive)
+invalid fallacies:        7 tests (affirming consequent, denying antecedent)
+contradiction handling:   3 tests (ex falso blocked)
+axiom parsing:            4 tests (not sp.true, has free symbols)
+model checking:           4 tests (exhaustive enumeration, counterexamples)
+ethical engine:           8 tests (harmful rejected, safe accepted)
+natural deduction:        5 tests (symbolic chains)
+parse error handling:     2 tests
 ```
 
-But `safe(x)` is never instantiated with concrete values from the system — it's left as an uninterpreted predicate. This allows the solver to trivially construct a proof by making `safe(x)` vacuously true.
+### Open Research Question
 
-### Fix Path
+The SymPy/exhaustive approach works for small formulas (n ≤ 20 vars). For larger constraint sets, two paths:
+- **Z3 SMT** — `pip install z3-solver`, handles quantified formulas, fast incremental solving
+- **Lean 4 / Coq** — machine-checkable proof certificates, steep integration cost
 
-The standard approach is Z3's SMT solver with explicit variable grounding:
-
-```python
-from z3 import *
-
-def verify_constraint(constraint_expr, system_state: dict) -> bool:
-    solver = Solver()
-    
-    # Ground variables to actual system state
-    for var_name, value in system_state.items():
-        var = Bool(var_name)
-        solver.add(var == value)
-    
-    # Add constraint as negation — if UNSAT, constraint is satisfied
-    solver.add(Not(constraint_expr))
-    
-    result = solver.check()
-    return result == unsat  # UNSAT means constraint cannot be violated
-```
-
-The key insight: negate the constraint, add actual state, check satisfiability. If the negation is unsatisfiable given the real state, the constraint is verified.
+Discussion: [#26](https://github.com/web3guru888/asi-build/discussions/26)
 
 ### References
 - Z3 Python API: https://z3prover.github.io/api/html/namespacez3py.html
