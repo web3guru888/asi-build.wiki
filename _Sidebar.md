@@ -66,6 +66,14 @@
   - [Formal Verification](Safety-Module#2-formal-verification-formal_verificationpy)
   - [Governance](Safety-Module#3-governance-engine-governanceenginepy)
   - [Override System](Safety-Module#7-democratic-override-system-governanceoverridepy)
+- [Neuromorphic Computing](Neuromorphic-Computing)
+  - [Neuron Models](Neuromorphic-Computing#neuron-models)
+  - [STDP Learning](Neuromorphic-Computing#learning-rules)
+  - [Hardware Simulation](Neuromorphic-Computing#hardware-simulation)
+- [Quantum Computing](Quantum-Computing)
+  - [Built-in Simulator](Quantum-Computing#the-built-in-simulator)
+  - [Variational Algorithms](Quantum-Computing#algorithms-implemented)
+  - [Hybrid ML Processor](Quantum-Computing#the-hybrid-ml-processor)
 
 ---
 
