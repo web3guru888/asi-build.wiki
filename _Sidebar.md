@@ -23,6 +23,10 @@
 
 ### Modules
 - [Module Index (all 29)](Module-Index)
+- [Knowledge Graph](Knowledge-Graph)
+  - [Bi-temporal model](Knowledge-Graph#why-bi-temporal)
+  - [API reference](Knowledge-Graph#api-reference)
+  - [Blackboard integration](Knowledge-Graph#cognitive-blackboard-integration)
 - [Rings Network](Module-Index#rings-network)
 - [Consciousness](Module-Index#consciousness)
 - [Reasoning](Module-Index#reasoning)
