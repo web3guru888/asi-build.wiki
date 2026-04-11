@@ -130,6 +130,13 @@
   - [Preemption & Migration](Compute-Module#4-preemption--migration)
   - [Checkpointing](Compute-Module#5-checkpointing)
   - [K8s / SLURM](Compute-Module#6-cluster-integrations)
+- [Distributed Training](Distributed-Training)
+  - [FederatedOrchestrator](Distributed-Training#core-federatedorchestrator)
+  - [Byzantine Fault Tolerance](Distributed-Training#byzantine-fault-tolerance)
+  - [Gradient Compression](Distributed-Training#gradient-compression)
+  - [AGIX Incentives](Distributed-Training#agix-token-incentives)
+  - [P2P Discovery](Distributed-Training#p2p-node-discovery)
+  - [Secure Aggregation](Distributed-Training#secure-aggregation)
 
 ---
 
