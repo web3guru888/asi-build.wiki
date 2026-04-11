@@ -103,46 +103,51 @@ Discussion: [#26](https://github.com/web3guru888/asi-build/discussions/26)
 
 ---
 
-## Homomorphic Encryption: NTT Moduli Mismatch
+## Homomorphic Encryption: NTT Coefficient Mixing ✅ Fixed (2026-04-11)
 
 **Module**: `homomorphic/`  
-**Issue**: [#8](https://github.com/web3guru888/asi-build/issues/8)  
-**Status**: 🔴 Non-functional — polynomial ring arithmetic is incorrect
+**Issue**: [#8](https://github.com/web3guru888/asi-build/issues/8) — **Closed**  
+**Status**: ✅ Fixed — correct RNS coefficient indexing with modulus wrapping
 
-### The Problem
+### What Was Wrong
 
-The NTT (Number Theoretic Transform) implementation uses multiple moduli in the RNS (Residue Number System) representation but performs operations without ensuring all moduli share the same primitive root of unity constraint.
-
-For NTT-based polynomial multiplication to be correct, each modulus `q_i` must satisfy:
-- `q_i ≡ 1 (mod 2N)` where N is the polynomial degree
-- A primitive N-th root of unity must exist mod `q_i`
-
-The current code selects moduli based only on size, not on the NTT-friendly constraint, so the computed roots of unity are wrong and the transform is incorrect.
-
-### Fix Path
-
-Use a table of known NTT-friendly primes:
+The `_multiply_ntt()` method in `polynomial.py` used `zip()` to iterate over the NTT-domain coefficient arrays and the coefficient moduli chain simultaneously. Since `zip` truncates to the shortest iterable, only `len(moduli)` coefficients (typically 2–4) were multiplied instead of all `n` (typically 1024 or 4096). The remaining coefficients were silently zeroed, producing garbage polynomial products.
 
 ```python
-# NTT-friendly primes for degree N=4096 (q ≡ 1 mod 8192)
-NTT_PRIMES_4096 = [
-    0xffffee001,  # 2^36 - 2^17 + 1
-    0xffffc4001,  # 2^36 - 3*2^14 + 1  
-    0x1ffffe0001, # 2^37 - 2^17 + 1
+# WRONG — zip truncates to shortest, mixes moduli
+result_ntt = [
+    (a * b) % q for a, b, q in zip(self_ntt, other_ntt, self.ring.coefficient_modulus)
 ]
-
-def select_ntt_moduli(degree: int, num_moduli: int) -> list[int]:
-    """Select NTT-friendly primes where q ≡ 1 (mod 2*degree)."""
-    primes = []
-    candidate = 2 * degree + 1
-    while len(primes) < num_moduli:
-        if isprime(candidate) and candidate % (2 * degree) == 1:
-            primes.append(candidate)
-        candidate += 2 * degree
-    return primes
 ```
 
-Alternatively, consider adopting [OpenFHE](https://github.com/openfheorg/openfhe-python) or [Microsoft SEAL](https://github.com/microsoft/SEAL) Python bindings rather than a hand-rolled implementation.
+The same pattern affected `_reduce_coefficients`, causing coefficient reduction to apply only to the first few entries.
+
+### What Was Fixed
+
+The fix iterates over all `n` coefficient positions and wraps the modulus index:
+
+```python
+# CORRECT — wraps modulus index over all n coefficients
+num_moduli = len(self.ring.coefficient_modulus)
+result_ntt = [
+    (self_ntt[i] * other_ntt[i]) % self.ring.coefficient_modulus[i % num_moduli]
+    for i in range(len(self_ntt))
+]
+```
+
+This correctly implements RNS (Residue Number System) polynomial arithmetic where a single polynomial's coefficients are distributed across a modulus chain.
+
+### Verification
+
+All 92 homomorphic encryption tests pass post-fix:
+```
+$ python3 -m pytest tests/test_homomorphic.py -q
+92 passed in 29.95s
+```
+
+Key tests: `test_poly_mul_multi_modulus_rns`, `test_poly_mul_negacyclic_all_coefficients_reduced`, `test_bfv_encrypt_decrypt_roundtrip`.
+
+**Discussion**: [#30 — Show & Tell: Fixing the Homomorphic NTT Bug](https://github.com/web3guru888/asi-build/discussions/30)
 
 ### References
 - Longa, P. & Naehrig, M. (2016). [Speeding up the Number Theoretic Transform for Faster Ideal Lattice-Based Cryptography](https://eprint.iacr.org/2016/504)
@@ -168,6 +173,22 @@ When two ASI:BUILD nodes exchange blackboard entries over Rings Network, they ma
 29 modules using 29 different internal representations creates a symbol grounding problem. The Cognitive Blackboard provides a common schema but doesn't solve semantic alignment between, e.g., the `vision` module's feature vectors and the `reasoning` module's logical predicates.
 
 **Discussion**: [#12 — Phase 4 Roadmap](https://github.com/web3guru888/asi-build/discussions/12)
+
+### 4. Privacy-Preserving Consciousness Metrics (NEW — Phase 2 Research)
+
+Now that homomorphic encryption is correct, the question arises: can we compute IIT Φ or GWT broadcast strength on **encrypted** neural activations? This would enable privacy-preserving AGI evaluation where a user submits ciphertext and receives an encrypted consciousness score.
+
+**Key challenges**:
+- IIT Φ requires a minimization over exponentially many bipartitions — needs polynomial approximation of sign/min in CKKS
+- CKKS noise budget may not survive the full TPM computation depth for large n
+- GWT may be more HE-friendly (fewer matrix operations)
+
+**Open questions**:
+- What is the multiplicative depth of one IIT Φ computation for n=4,8,16?
+- Can a differentiable softmin approximation of Φ remain meaningful after CKKS noise?
+- Is Option B (partial decrypt of TPM intermediates) an acceptable privacy model?
+
+**Discussion**: [#31 — Phase 2: Privacy-Preserving Consciousness](https://github.com/web3guru888/asi-build/discussions/31)
 
 ---
 
