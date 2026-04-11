@@ -71,9 +71,11 @@
   - [STDP Learning](Neuromorphic-Computing#learning-rules)
   - [Hardware Simulation](Neuromorphic-Computing#hardware-simulation)
 - [Quantum Computing](Quantum-Computing)
-  - [Built-in Simulator](Quantum-Computing#the-built-in-simulator)
-  - [Variational Algorithms](Quantum-Computing#algorithms-implemented)
-  - [Hybrid ML Processor](Quantum-Computing#the-hybrid-ml-processor)
+  - [Architecture](Quantum-Computing#architecture)
+  - [QNN / QSVM / VQE / QAOA](Quantum-Computing#algorithms-implemented)
+  - [Simulator & Gate Library](Quantum-Computing#quantum-gate-library)
+  - [Hardware Backends](Quantum-Computing#hardware-backend-abstraction)
+  - [Research Questions](Quantum-Computing#open-research-questions)
 
 ---
 
