@@ -32,7 +32,10 @@
   - [Reputation Protocol](Rings-Network#reputation-protocol)
 - [Consciousness](Module-Index#consciousness)
 - [Reasoning](Module-Index#reasoning)
-- [Safety](Module-Index#safety)
+- [Safety Module](Safety-Module)
+  - [Formal Verification](Safety-Module#2-formal-verification-formal_verificationpy)
+  - [Governance](Safety-Module#3-governance-engine-governanceenginepy)
+  - [Override System](Safety-Module#7-democratic-override-system-governanceoverridepy)
 
 ---
 
