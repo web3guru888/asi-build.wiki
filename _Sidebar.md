@@ -88,6 +88,15 @@
   - [Async FL](Federated-Learning#asynchronous-fl)
   - [Meta-Learning](Federated-Learning#meta-learning-fedmaml-and-fedreptile)
   - [Rings Synergy](Federated-Learning#rings-network-synergy)
+- [Homomorphic Computing](Homomorphic-Computing)
+  - [FHE Schemes (BFV/BGV/CKKS)](Homomorphic-Computing#the-fhe-schemes)
+  - [NTT Bug Post-Mortem](Homomorphic-Computing#the-ntt-bug--a-case-study-in-rns-arithmetic)
+  - [Privacy-Preserving ML](Homomorphic-Computing#privacy-preserving-ml)
+  - [MPC Protocols](Homomorphic-Computing#multi-party-computation-mpc)
+  - [ZK-SNARKs](Homomorphic-Computing#zero-knowledge-proofs-zkp)
+  - [PSI](Homomorphic-Computing#private-set-intersection-psi)
+  - [Threshold Crypto](Homomorphic-Computing#threshold-cryptography)
+  - [Encrypted Databases](Homomorphic-Computing#encrypted-databases)
 
 ---
 
