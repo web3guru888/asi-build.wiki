@@ -97,6 +97,14 @@
   - [PSI](Homomorphic-Computing#private-set-intersection-psi)
   - [Threshold Crypto](Homomorphic-Computing#threshold-cryptography)
   - [Encrypted Databases](Homomorphic-Computing#encrypted-databases)
+- [AGI Economics](AGI-Economics)
+  - [Token Economics](AGI-Economics#2-token-economics-engine)
+  - [Bonding Curves](AGI-Economics#3-bonding-curves)
+  - [Resource Allocation](AGI-Economics#4-resource-allocation-engine)
+  - [Game Theory](AGI-Economics#5-game-theory-analyzer)
+  - [Marketplace Simulation](AGI-Economics#6-marketplace-dynamics-simulation)
+  - [Reputation System](AGI-Economics#7-reputation-system)
+  - [Value Alignment](AGI-Economics#8-value-alignment-system)
 
 ---
 
