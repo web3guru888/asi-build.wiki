@@ -118,6 +118,13 @@
   - [IPFS Integration](Blockchain#ipfs-integration)
   - [Smart Contracts](Blockchain#smart-contract-role)
   - [REST API](Blockchain#rest-api)
+- [Compute Module](Compute-Module)
+  - [Resource Allocator](Compute-Module#1-resource-allocator)
+  - [Job Scheduler](Compute-Module#2-job-scheduler)
+  - [Fair-Share Accounting](Compute-Module#3-fair-share-accounting)
+  - [Preemption & Migration](Compute-Module#4-preemption--migration)
+  - [Checkpointing](Compute-Module#5-checkpointing)
+  - [K8s / SLURM](Compute-Module#6-cluster-integrations)
 
 ---
 
