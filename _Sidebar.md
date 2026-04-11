@@ -105,6 +105,19 @@
   - [Marketplace Simulation](AGI-Economics#6-marketplace-dynamics-simulation)
   - [Reputation System](AGI-Economics#7-reputation-system)
   - [Value Alignment](AGI-Economics#8-value-alignment-system)
+- [BCI Module](BCI)
+  - [Motor Imagery & CSP](BCI#motor-imagery)
+  - [P300 Speller](BCI#p300-speller)
+  - [SSVEP Detection](BCI#ssvep-detection)
+  - [Neural Decoder](BCI#neural-decoder-ensemble)
+  - [EEG Processing](BCI#eeg-processing)
+  - [Blackboard Integration](BCI#integration-with-asibuildbuild)
+- [Blockchain Module](Blockchain)
+  - [Audit Trail](Blockchain#core-concepts)
+  - [Hash Chain & Merkle](Blockchain#hash-chain)
+  - [IPFS Integration](Blockchain#ipfs-integration)
+  - [Smart Contracts](Blockchain#smart-contract-role)
+  - [REST API](Blockchain#rest-api)
 
 ---
 
