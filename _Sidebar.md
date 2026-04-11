@@ -82,6 +82,12 @@
   - [Simulator & Gate Library](Quantum-Computing#quantum-gate-library)
   - [Hardware Backends](Quantum-Computing#hardware-backend-abstraction)
   - [Research Questions](Quantum-Computing#open-research-questions)
+- [Federated Learning](Federated-Learning)
+  - [Byzantine Robustness](Federated-Learning#byzantine-robust-aggregation)
+  - [Differential Privacy](Federated-Learning#differential-privacy)
+  - [Async FL](Federated-Learning#asynchronous-fl)
+  - [Meta-Learning](Federated-Learning#meta-learning-fedmaml-and-fedreptile)
+  - [Rings Synergy](Federated-Learning#rings-network-synergy)
 
 ---
 
