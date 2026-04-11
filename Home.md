@@ -1,1 +1,78 @@
-Welcome to the asi-build wiki!
+# ASI:BUILD Wiki
+
+**A modular Python research framework for exploring AI consciousness, cognitive architectures, knowledge graphs, and multi-agent reasoning.**
+
+[![CI](https://github.com/web3guru888/asi-build/actions/workflows/ci.yml/badge.svg)](https://github.com/web3guru888/asi-build/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.11%2B-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Status](https://img.shields.io/badge/status-research--alpha-orange)
+
+> ⚠️ **Research Alpha** — ASI:BUILD is active research software. Module maturity varies: some are well-implemented and tested, others are structural scaffolding. See the [[Module Index]] for per-module status.
+
+---
+
+## Current Status
+
+| Metric | Value |
+|--------|-------|
+| Modules | 28 (across `src/asi_build/`) |
+| Source lines | ~185,000 |
+| Tests | 2,581 passing, 42 skipped, 0 failures |
+| CI | Python 3.10, 3.11, 3.12 |
+| License | MIT |
+| Release | [v0.1.0-alpha](https://github.com/web3guru888/asi-build/releases/tag/v0.1.0-alpha) |
+
+**Phases:**
+- ✅ Phase 1 — Foundation (modules, tests, CI, packaging)
+- ✅ Phase 2 — Cross-Module Integration (Cognitive Blackboard + 4 adapters)
+- 🔬 Phase 3 — Science Correctness (IIT Φ, homomorphic, safety formal verification — active)
+- 📋 Phase 4 — Emergent Cognition (planned)
+
+---
+
+## Navigation
+
+| Page | Description |
+|------|-------------|
+| [[Getting Started]] | Installation, first steps, first code example |
+| [[Architecture]] | Layered design, Cognitive Blackboard, data flow |
+| [[Module Index]] | All 28 modules: status, LOC, description |
+| [[Cognitive Blackboard]] | Integration layer API: CognitiveBlackboard, EventBus, adapters |
+| [[Roadmap]] | Phase-by-phase plan with current status |
+| [[Contributing]] | How to contribute: fork, test, PR, code style |
+
+---
+
+## Quick Start
+
+```bash
+git clone https://github.com/web3guru888/asi-build.git
+cd asi-build
+pip install -e ".[dev]"
+pytest tests/ -q
+```
+
+```python
+from asi_build.consciousness import GlobalWorkspaceTheory
+from asi_build.knowledge_graph import TemporalKnowledgeGraph
+from asi_build.cognitive_synergy import CognitiveSynergyEngine
+
+# Create a knowledge graph
+kg = TemporalKnowledgeGraph()
+kg.add_entity("concept_A", {"type": "idea"})
+
+# Measure consciousness broadcast
+gwt = GlobalWorkspaceTheory()
+broadcast = gwt.broadcast({"stimulus": "test input"})
+print(f"Broadcast coalition size: {broadcast['coalition_size']}")
+```
+
+---
+
+## Links
+
+- **Repo**: [github.com/web3guru888/asi-build](https://github.com/web3guru888/asi-build)
+- **Issues**: [Open Issues](https://github.com/web3guru888/asi-build/issues)
+- **Discussions**: [Community Discussions](https://github.com/web3guru888/asi-build/discussions)
+- **Good First Issues**: [Contributor Entry Points](https://github.com/web3guru888/asi-build/labels/good%20first%20issue)
+- **Releases**: [v0.1.0-alpha](https://github.com/web3guru888/asi-build/releases/tag/v0.1.0-alpha)
