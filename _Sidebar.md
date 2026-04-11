@@ -18,6 +18,10 @@
   - [EventBus](Cognitive-Blackboard#eventbus)
   - [Entry Lifecycle](Cognitive-Blackboard#entry-lifecycle)
 - [Layered Design](Architecture#layered-cognitive-architecture)
+- [Cognitive Cycle](CognitiveCycle)
+  - [9-Phase Loop](CognitiveCycle#9-phase-architecture)
+  - [Async IIT Φ](CognitiveCycle#option-b-async-worker-recommended)
+  - [Safety Gate](CognitiveCycle#the-non-negotiable-safety-synchrony)
 
 ---
 
