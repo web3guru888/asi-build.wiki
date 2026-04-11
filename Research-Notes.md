@@ -27,6 +27,20 @@ Integrated Information Theory (IIT 3.0, Tononi 2014) requires:
 
 The current code skips steps 1 and 3 entirely and uses Shannon entropy difference, which is neither theoretically grounded nor numerically equivalent.
 
+### Confirmed Test Failure (2026-04-11)
+
+`test_phi_recurrent_integrated_network` consistently fails in the full test suite:
+
+```
+FAILED tests/test_consciousness_engine.py::TestIntegratedInformationTheory::test_phi_recurrent_integrated_network
+
+AssertionError: Fully connected recurrent network should have Φ > 0, got 0.0
+```
+
+**Root cause**: `_calculate_system_entropy()` operates on the activation history buffer, which is empty on a freshly constructed `IntegratedInformationTheory` instance. With no history, both pre- and post-cut entropies are 0.0, so Φ = 0.0 regardless of network topology. This is the entropy-diff bug made explicit.
+
+The test provides a clear golden case: a 3-node fully-connected sigmoid network with weights=2.0 should have Φ > 0. Once #6 is fixed, this test should pass. See also [Discussion #23](https://github.com/web3guru888/asi-build/discussions/23) for a detailed walkthrough.
+
 ### Fix Path
 
 Option 1 (correct but slow): Implement TPM construction + bipartition enumeration from scratch. Bipartitions grow as 2^(n-1) - 1, so only feasible for n ≤ ~30 nodes.
