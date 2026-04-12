@@ -396,3 +396,4 @@
 
 ## Phase 11 — Safety & Alignment
 - [Safety Filter](Phase-11-Safety-Filter) — SafetyFilter Protocol, ViolationSeverity enum (4 levels), SafetyViolation+SafetyVerdict+SafetyConfig frozen dataclasses, ConstitutionalRuleset (SR-001 to SR-007), InMemorySafetyFilter, SafeGoalRegistry+SafeGoalDecomposer wrappers, autonomy loop pause on CRITICAL, 5 Prometheus metrics
+- [Alignment Monitor](Phase-11-Alignment-Monitor) — AlignmentMonitor Protocol, AlignmentDimension enum (5 dims), AlignmentSample+AlignmentWindow+AlignmentAlert frozen dataclasses, InMemoryAlignmentMonitor ring buffers, harmonic mean overall_score, alert lifecycle, AlignmentAwareSafetyFilter bridge, 5 Prometheus metrics
