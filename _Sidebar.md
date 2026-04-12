@@ -156,6 +156,19 @@
   - [Theorem Provers](AGI-Reproducibility#provers)
   - [Model Checker](AGI-Reproducibility#model-checker)
   - [Runtime Monitor](AGI-Reproducibility#runtime-safety-monitor)
+- [Knowledge Management](Knowledge-Management)
+  - [KnowledgeEngine](Knowledge-Management#knowledgeengine-coreknowledge_enginepy)
+  - [Intelligent Search](Knowledge-Management#intelligentsearch-searchintelligent_searchpy)
+  - [Predictive Synthesis](Knowledge-Management#predictivesynthesizer-synthesispredictive_synthesizerpy)
+  - [Quality Control](Knowledge-Management#qualitycontroller-validationquality_controllerpy)
+  - [Contextual Learning](Knowledge-Management#contextuallearner-learningcontextual_learnerpy)
+- [Optimization (VLA++)](Optimization-Module)
+  - [VLA++ Architecture](Optimization-Module#vla-architecture-architecturepy)
+  - [Quantization](Optimization-Module#stage-1--quantization-modelquantizer)
+  - [Pruning](Optimization-Module#stage-2--pruning-modelpruner)
+  - [Knowledge Distillation](Optimization-Module#stage-3--knowledge-distillation-knowledgedistiller)
+  - [BCI Fusion](Optimization-Module#brain-computer-interface-fusion-bci_integrationpy)
+  - [CARLA Safety Suite](Optimization-Module#safety-validation--carla-test-suite-carla_test_suitepy)
 
 ---
 
