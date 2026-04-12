@@ -51,6 +51,11 @@
   - [AgentStatus](AgentDiscovery#agentregistration)
   - [Health State Machine](AgentDiscovery#health-state-machine)
   - [Blackboard Events](AgentDiscovery#blackboard-event-map)
+- [MeshTaskQueue](MeshTaskQueue)
+  - [TaskPriority & TaskStatus](MeshTaskQueue#data-model)
+  - [Retry & Dead-Letter](MeshTaskQueue#retry-with-exponential-backoff)
+  - [Blackboard Events](MeshTaskQueue#blackboard-event-map)
+  - [CognitiveCycle Backpressure](MeshTaskQueue#cognitivecycle-backpressure)
 
 ---
 
