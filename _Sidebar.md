@@ -364,3 +364,4 @@
 - [Fisher Backends](Phase-6-Fisher-Backends) — Neo4jFisherStore, CachedFisherStore, FisherStoreFactory
 - [EWC Integration](Phase-6-EWC-Integration) — Wire EWCRegulariser into STDPOnlineLearner
 - [Online Fisher Updates](Phase-6-Online-Fisher) — FisherAccumulator EMA, surrogate gradients, snapshot intervals
+- [Multi-task EWC](Phase-6-Multi-Task-EWC) — TaskRegistry, per-task Fisher matrices, TaskContextManager
