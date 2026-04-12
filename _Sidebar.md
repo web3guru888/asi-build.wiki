@@ -39,6 +39,18 @@
   - [AsyncBlackboardAdapter](Async-Architecture#asyncblackboardadapter)
   - [Multi-Rate Scheduler](Async-Architecture#cognitivecyclescheduler)
   - [Safety Middleware](Async-Architecture#safety-as-middleware-not-a-polled-adapter)
+- [Health Monitoring](Health-Monitoring)
+  - [CycleFaultSummary](Health-Monitoring#cyclefaultsummary)
+  - [SSE Health Stream](Health-Monitoring#sse-health-stream-endpoint)
+  - [MCP get_cycle_health](Health-Monitoring#mcp-tool)
+- [Multi-Agent Orchestration](Multi-Agent-Orchestration)
+  - [AgentMesh Coordinator](Multi-Agent-Orchestration#agentmesh-coordinator)
+  - [AgentRole](Multi-Agent-Orchestration#agentrole-enum)
+  - [Task Dispatch](Multi-Agent-Orchestration#task-dispatch-flow)
+- [AgentDiscovery](AgentDiscovery)
+  - [AgentStatus](AgentDiscovery#agentregistration)
+  - [Health State Machine](AgentDiscovery#health-state-machine)
+  - [Blackboard Events](AgentDiscovery#blackboard-event-map)
 
 ---
 
