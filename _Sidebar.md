@@ -205,6 +205,7 @@
   - [Phase 3 →](Roadmap#phase-3)
   - [Phase 4](Roadmap#phase-4)
 - [Contributing Guide](Contributing)
+- [Module Maturity](Module-Maturity)
 - [Testing Strategy](Testing-Strategy)
 - [Benchmark Results](Benchmark-Results)
 - [Research Notes](Research-Notes)
