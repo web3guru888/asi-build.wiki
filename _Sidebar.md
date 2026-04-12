@@ -143,6 +143,13 @@
   - [Semantic Search](VectorDB-Module#3-semanticsearchengine)
   - [Hybrid Search](VectorDB-Module#4-retrieval-api--multi-modal-search)
   - [Blackboard Integration](VectorDB-Module#blackboard-integration-planned)
+- [Cognitive Synergy](Cognitive-Synergy)
+  - [PRIMUS Foundation](Cognitive-Synergy#theoretical-foundation-primus)
+  - [10 Synergy Pairs](Cognitive-Synergy#core-engine-10-synergy-pairs)
+  - [Emergent Properties](Cognitive-Synergy#emergent-properties-detection)
+  - [Synergy Metrics](Cognitive-Synergy#synergy-metrics-information-theory)
+  - [Pattern ↔ Reasoning](Cognitive-Synergy#pattern--reasoning-synergy)
+  - [Self-Organization](Cognitive-Synergy#self-organization)
 
 ---
 
