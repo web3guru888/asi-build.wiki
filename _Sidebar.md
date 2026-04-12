@@ -366,7 +366,8 @@
 - [Online Fisher Updates](Phase-6-Online-Fisher) — FisherAccumulator EMA, surrogate gradients, snapshot intervals
 - [Multi-task EWC](Phase-6-Multi-Task-EWC) — TaskRegistry, per-task Fisher matrices, TaskContextManager
 
-## Phase 7 — Meta-Learning (Reptile)
+## Phase 7 — Meta-Learning & Adaptation
 - [Meta-Learning Foundation](Phase-7-Meta-Learning) — ReptileMetaLearner, TaskSample, inner-loop adaptation, SLEEP_PHASE integration
 - [Task Distribution Sampler](Phase-7-Task-Sampler) — TaskSampler, CurriculumScheduler, 4 sampling strategies
 - [Episodic Replay Buffer](Phase-7-Replay-Buffer) — PrioritisedReplayBuffer, sum-tree PER, IS weights, β annealing
+- [Hypernetwork Modulation](Phase-7-Hypernetwork) — HyperNetwork, ContextEncoder, HyperController, zero-shot context adaptation
