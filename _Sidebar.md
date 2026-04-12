@@ -361,3 +361,5 @@
 
 ## Phase 6 — Continual Learning (EWC)
 - [EWC Foundation](Phase-6-EWC-Foundation) — FisherMatrix ABC, EWCRegulariser, InMemoryFisherStore
+- [Fisher Backends](Phase-6-Fisher-Backends) — Neo4jFisherStore, CachedFisherStore, FisherStoreFactory
+- [EWC Integration](Phase-6-EWC-Integration) — Wire EWCRegulariser into STDPOnlineLearner
