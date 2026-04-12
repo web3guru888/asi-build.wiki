@@ -393,3 +393,6 @@
 - [Plan Executor](Phase-10-Plan-Executor) — PlanExecutor Protocol, ExecutionState enum (6 states), SubTaskResult+PlanResult+ExecutorConfig, Kahn's topological waves, asyncio.Semaphore concurrency, exponential-backoff retry, RouterTaskDispatcher, 5 Prometheus metrics 🎉 100th page
 - [Execution Monitor](Phase-10-Execution-Monitor) — ExecutionMonitor Protocol, EventType enum (6 types), TaskProgress+MonitorView+MonitorConfig frozen dataclasses, async event queue, health scoring, stall detection, TTL eviction, 5 Prometheus metrics
 - [Replanning Engine](Phase-10-Replanning-Engine) — ReplanningEngine Protocol, ReplanReason+ReplanOutcome enums, ReplanRequest+ReplanResult+ReplannerConfig dataclasses, DefaultReplanStrategy cycling, stall poll loop, RETRY/REDECOMPOSE/ESCALATE/ABANDON outcomes, CognitiveCycle integration, 5 Prometheus metrics 🏁 Phase 10 complete
+
+## Phase 11 — Safety & Alignment
+- [Safety Filter](Phase-11-Safety-Filter) — SafetyFilter Protocol, ViolationSeverity enum (4 levels), SafetyViolation+SafetyVerdict+SafetyConfig frozen dataclasses, ConstitutionalRuleset (SR-001 to SR-007), InMemorySafetyFilter, SafeGoalRegistry+SafeGoalDecomposer wrappers, autonomy loop pause on CRITICAL, 5 Prometheus metrics
