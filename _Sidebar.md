@@ -137,6 +137,12 @@
   - [AGIX Incentives](Distributed-Training#agix-token-incentives)
   - [P2P Discovery](Distributed-Training#p2p-node-discovery)
   - [Secure Aggregation](Distributed-Training#secure-aggregation)
+- [VectorDB Module](VectorDB-Module)
+  - [Unified Client](VectorDB-Module#1-unifiedvectordb--multi-database-client)
+  - [Embedding Pipeline](VectorDB-Module#2-embedding-pipeline)
+  - [Semantic Search](VectorDB-Module#3-semanticsearchengine)
+  - [Hybrid Search](VectorDB-Module#4-retrieval-api--multi-modal-search)
+  - [Blackboard Integration](VectorDB-Module#blackboard-integration-planned)
 
 ---
 
