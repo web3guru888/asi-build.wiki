@@ -15,18 +15,19 @@
 
 | Metric | Value |
 |--------|-------|
-| Modules | 28 (across `src/asi_build/`) |
-| Source lines | ~185,000 |
-| Tests | 2,581 passing, 42 skipped, 0 failures |
+| Modules | 29 (across `src/asi_build/`) |
+| Source lines | ~186,500 |
+| Tests | 2,777 passing, 42 skipped, 0 failures |
 | CI | Python 3.10, 3.11, 3.12 |
 | License | MIT |
 | Release | [v0.1.0-alpha](https://github.com/web3guru888/asi-build/releases/tag/v0.1.0-alpha) |
+| Blackboard adapters | **8 wired** — see [[Blackboard Integration Status]] |
 
 **Phases:**
 - ✅ Phase 1 — Foundation (modules, tests, CI, packaging)
-- ✅ Phase 2 — Cross-Module Integration (Cognitive Blackboard + 4 adapters)
-- 🔬 Phase 3 — Science Correctness (IIT Φ, homomorphic, safety formal verification — active)
-- 📋 Phase 4 — Emergent Cognition (planned)
+- ✅ Phase 2 — Cross-Module Integration (Cognitive Blackboard + 8 adapters as of `3b3916e`)
+- ✅ Phase 3 — Science Correctness (IIT Φ fixed, homomorphic NTT fixed, safety auto-prove fixed — all 3 bugs resolved)
+- 🔬 Phase 4 — Emergent Cognition (planning — see [[Roadmap]])
 
 ---
 
@@ -36,8 +37,9 @@
 |------|-------------|
 | [[Getting Started]] | Installation, first steps, first code example |
 | [[Architecture]] | Layered design, Cognitive Blackboard, data flow |
-| [[Module Index]] | All 28 modules: status, LOC, description |
+| [[Module Index]] | All 29 modules: status, LOC, description |
 | [[Cognitive Blackboard]] | Integration layer API: CognitiveBlackboard, EventBus, adapters |
+| [[Blackboard Integration Status]] | Which modules are wired to the Blackboard and what they publish |
 | [[Roadmap]] | Phase-by-phase plan with current status |
 | [[Contributing]] | How to contribute: fork, test, PR, code style |
 
