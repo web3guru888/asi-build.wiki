@@ -61,6 +61,14 @@
   - [Quorum & Timeout](MeshResultAggregator#quorum--timeout-behavior)
   - [dissent_ratio Semantics](MeshResultAggregator#dissent_ratio-semantics)
   - [Blackboard Integration](MeshResultAggregator#blackboard-integration)
+- [Production Deployment](Production-Deployment)
+  - [Quick Start](Production-Deployment#quick-start)
+  - [Docker Compose](Production-Deployment#docker-compose-configuration)
+  - [Health Endpoints](Production-Deployment#health--readiness-endpoints)
+  - [Prometheus Metrics](Production-Deployment#prometheus-metrics-reference)
+  - [Helm Chart](Production-Deployment#kubernetes-helm-chart)
+  - [CI Smoke Test](Production-Deployment#cicd-smoke-test)
+  - [Configuration](Production-Deployment#configuration-reference)
 
 ---
 
