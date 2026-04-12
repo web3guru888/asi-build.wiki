@@ -378,3 +378,4 @@
 - [Causal Graph](Phase-8-Causal-Graph) — CausalGraph DAG, CausalGraphBuilder, cycle detection, topological sort, critical path, LRU/FIFO eviction
 - [Explain API](Phase-8-Explain-API) — FastAPI ExplainApp, APIKeyAuth, TokenBucket rate limiter, 9 REST endpoints, Pydantic v2 models, Prometheus instrumentation
 - [Docker/Helm](Phase-8-Docker-Helm) — multi-stage Dockerfile, docker-compose stack, Helm chart (HPA + ServiceMonitor), GitHub Actions CI, 5 Prometheus metrics
+- [Sepolia CI](Phase-8-Sepolia-CI) — forge fuzz testing, bridge_smoke_test.py, sepolia-exporter (5 metrics), Prometheus alert rules, ExplainAPI /health/sepolia
