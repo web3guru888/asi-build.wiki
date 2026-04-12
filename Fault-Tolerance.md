@@ -433,7 +433,9 @@ async def test_last_good_served_when_circuit_open():
 | [#137](https://github.com/web3guru888/asi-build/issues/137) | Circuit breaker implementation |
 | [#139](https://github.com/web3guru888/asi-build/issues/139) | Retry budget manager |
 | [#133](https://github.com/web3guru888/asi-build/issues/133) | Parallel tier execution |
+| [#144](https://github.com/web3guru888/asi-build/issues/144) | CycleFaultSummary + SSE health endpoint |
 | [#126](https://github.com/web3guru888/asi-build/issues/126) | CycleProfiler (timing + fault summary) |
-| [Discussion #140](https://github.com/web3guru888/asi-build/discussions/140) | Show & Tell: fault tolerance design walkthrough |
-| [Discussion #141](https://github.com/web3guru888/asi-build/discussions/141) | Ideas: health dashboard for operators |
+| [Discussion #142](https://github.com/web3guru888/asi-build/discussions/142) | Show & Tell: fault tolerance design walkthrough |
+| [Discussion #143](https://github.com/web3guru888/asi-build/discussions/143) | Ideas: health dashboard for operators |
 | [Discussion #138](https://github.com/web3guru888/asi-build/discussions/138) | Per-tier timeout strategies |
+| [Discussion #145](https://github.com/web3guru888/asi-build/discussions/145) | Q&A: debugging slow CognitiveCycle ticks |
