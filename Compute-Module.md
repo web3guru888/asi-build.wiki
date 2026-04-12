@@ -1,251 +1,234 @@
 # Compute Module
 
-> **Module path**: `src/asi_build/compute/`  
-> **Size**: 25 files · 11,697 LOC  
-> **Status**: ✅ Functional — resource allocation, job scheduling, fault tolerance, Kubernetes/SLURM integrations all operational  
-> **Tests**: `tests/test_compute_integration.py`
+> **Status**: Alpha | **LOC**: ~11,700 | **Files**: 25 | **Path**: `src/asi_build/compute/`
 
-The `compute` module is ASI:BUILD's distributed resource management layer — the infrastructure that decides *where*, *when*, and *how much* of the available hardware each cognitive module gets. Without this, the 29 other modules would compete blindly for GPU memory and CPU time. With it, they operate under an orchestrated allocation policy.
-
----
+The `compute` module is the **Kenny AGI Compute Resource Pooling System** — ASI:BUILD's infrastructure backbone for dynamic resource allocation, multi-provider job scheduling, fair-share prioritization, and fault-tolerant compute management across cognitive module workloads.
 
 ## Architecture Overview
 
 ```
-src/asi_build/compute/
-├── core/
-│   ├── resource_allocator.py   # 11,697 LOC entry point — dynamic allocation engine
-│   ├── job_scheduler.py        # Multi-algorithm job queue (FIFO/Priority/Fair-Share/Backfill)
-│   ├── fair_share.py           # Fair-share accounting (proportional, lottery, WFQ, DRR)
-│   ├── preemption.py           # Preemption + live job migration
-│   └── pool_manager.py         # Resource pool lifecycle management
-├── resources/
-│   ├── gpu_manager.py          # GPU allocation, VRAM accounting, multi-GPU topology
-│   ├── cpu_manager.py          # CPU pinning, NUMA awareness
-│   ├── memory_manager.py       # Memory limits, OOM prevention
-│   ├── storage_manager.py      # Ephemeral + persistent storage provisioning
-│   └── network_manager.py      # Bandwidth allocation, QoS
-├── integrations/
-│   ├── kubernetes_integration.py  # K8s Pod/Node management via the Python client
-│   └── slurm_integration.py       # HPC cluster submission via SLURM sbatch/squeue
-├── fault_tolerance/
-│   ├── checkpoint_manager.py   # Full/incremental/memory-only checkpoints with hash verification
-│   └── recovery_manager.py     # Failure detection and job restart strategies
-├── monitoring/
-│   └── metrics_collector.py    # Counter/Gauge/Histogram/Timer metrics with SQLite persistence
-└── examples/
-    ├── basic_usage.py
-    ├── kubernetes_example.py
-    └── slurm_example.py
+ComputePoolManager (orchestrator)
+├── Core
+│   ├── ResourceAllocator      # Bin-packing allocation
+│   ├── JobScheduler           # Priority queue, 10 levels
+│   ├── FairShareManager       # Decaying usage history
+│   └── PreemptionManager      # 6 preemption policies
+├── Resources
+│   ├── CPUPoolManager         # Thread affinity, NUMA
+│   ├── GPUPoolManager         # MIG slicing, multi-instance
+│   ├── MemoryPoolManager      # Huge pages, NUMA pinning
+│   ├── NetworkManager         # QoS, RDMA, bandwidth reservation
+│   └── StoragePoolManager     # Tiered storage (NVMe→SSD→HDD)
+├── Fault Tolerance
+│   ├── CheckpointManager      # 60s interval snapshots
+│   └── RecoveryManager        # Checkpoint-restart
+├── Monitoring
+│   └── MetricsCollector       # Counter, Gauge, Histogram, Timer series
+└── Integrations
+    ├── KubernetesIntegration  # Pod scheduling, resource requests
+    └── SlurmIntegration       # HPC batch submission, job arrays
 ```
 
----
-
-## Core Components
-
-### 1. Resource Allocator
-
-The central engine. Key types:
+## Pool Configuration
 
 ```python
-@dataclass
-class ResourceRequest:
-    gpu_count: int = 0
-    gpu_memory: int = 0     # GB
-    cpu_cores: int = 0
-    memory: int = 0         # GB
-    storage: int = 0        # GB
-    network_bandwidth: int = 0  # Mbps
-    duration: Optional[float] = None
-    priority: int = 5       # 1–10 scale
-    user_id: Optional[str] = None
-    job_id: Optional[str] = None
+from asi_build.compute import ComputePoolManager
+from asi_build.compute.core.pool_manager import PoolConfig
 
-@dataclass
-class ResourceAllocation:
-    allocation_id: str
-    request_id: str
-    resources: Dict[str, Any]
-    provider: str           # "kubernetes", "slurm", "local"
-    status: AllocationStatus
-    allocated_at: float
-    expires_at: Optional[float] = None
-    cost_estimate: float = 0.0
+config = PoolConfig(
+    name="asi-build-pool",
+    max_concurrent_jobs=1000,
+    resource_timeout=300.0,       # 5 minutes
+    preemption_enabled=True,
+    fair_share_enabled=True,
+    checkpoint_interval=60.0,     # 1 minute
+    monitoring_interval=10.0,     # 10 seconds
+    auto_scaling_enabled=True,
+    providers=["local", "kubernetes", "slurm"],
+    priority_levels=10,
+)
+
+pool = ComputePoolManager(config)
+await pool.start()
 ```
 
-The allocator supports multiple backends simultaneously. A resource request can be satisfied by a Kubernetes cluster *or* a SLURM HPC queue *or* local processes, depending on availability and cost.
+## Job Scheduling
 
----
+Jobs enter a priority queue with 10 priority levels. The scheduler supports:
 
-### 2. Job Scheduler
-
-Four scheduling algorithms are implemented:
-
-| Algorithm | Use case |
-|-----------|----------|
-| **FIFO** | Simple fairness for single-user scenarios |
-| **Priority** | High-priority cognition jobs (safety verification, IIT Φ) jump the queue |
-| **Fair-Share** | Multi-user/multi-module fairness with historical usage accounting |
-| **Backfill** | Fill idle slots with low-priority batch jobs while reserving headroom for high-priority |
-
-Job lifecycle states:
-```
-PENDING → RUNNING → COMPLETED
-                 ↘ FAILED
-                 ↘ CANCELLED
-                 ↘ PREEMPTED
-```
-
-Jobs carry dependency lists — job B can declare that it requires job A to complete first, enabling DAG-structured cognitive pipelines.
-
----
-
-### 3. Fair-Share Accounting
-
-The `FairShareManager` implements 4 allocation models:
+- **Deadline-aware scheduling**: jobs with approaching deadlines get boosted
+- **Priority preemption**: higher-priority jobs can interrupt lower-priority ones
+- **Gang scheduling**: multi-node jobs that must start together
 
 ```python
-class FairShareModel(Enum):
-    PROPORTIONAL          # Allocate in proportion to declared share weight
-    LOTTERY               # Randomized with ticket count proportional to share
-    WEIGHTED_FAIR_QUEUING # Per-flow queuing with guaranteed minimum rates
-    DEFICIT_ROUND_ROBIN   # Max-min fairness with deficit counter tracking
+from asi_build.compute.core.job_scheduler import Job, JobStatus
+
+job = Job(
+    job_id="phi-computation-001",
+    name="IIT Phi Full Graph",
+    priority=8,               # 0-9, higher = more urgent
+    resource_request=ResourceRequest(cpu=4, memory_gb=16, gpu=1),
+    deadline=time.time() + 3600,  # 1 hour from now
+    tags={"module": "consciousness", "type": "analysis"},
+)
+
+job_id = await pool.submit_job(job)
+status = await pool.get_job_status(job_id)
 ```
 
-Each user/module account gets:
-- A `shares` weight (relative entitlement)
-- `usage_history` with exponential decay (24-hour half-life)
-- `quota_limit` (hard cap)
-- `group_memberships` for hierarchical fair sharing
+## Fair Share Scheduling
 
-The effective priority formula decays historical usage with a 0.9/hour rate — modules that over-consumed recently have lower effective priority, preventing single-module monopolisation.
+`FairShareManager` implements four algorithms to prevent resource monopolization:
 
----
+| Algorithm | Description |
+|-----------|-------------|
+| `PROPORTIONAL` | Allocate resources proportional to declared shares |
+| `LOTTERY` | Probabilistic — each share = 1 lottery ticket |
+| `WFQ` | Weighted Fair Queuing — bit-by-bit round-robin |
+| `DRR` | Deficit Round-Robin — handles variable job sizes |
 
-### 4. Preemption & Migration
-
-When a high-priority job arrives and resources are exhausted, the `PreemptionManager` selects victims using 6 policies:
+The key innovation is **decaying usage history**:
 
 ```python
-class PreemptionPolicy(Enum):
-    PRIORITY_BASED    # Preempt lowest-priority running jobs
-    FAIR_SHARE        # Preempt the most over-quota module
-    DEADLINE_AWARE    # Preserve jobs nearest their deadline
-    RESOURCE_BASED    # Preempt lowest resource consumer (cheapest to restart)
-    COST_BASED        # Minimise total migration cost
-    HYBRID            # Weighted combination of all signals
+def effective_priority(self, current_time: float, decay_rate: float = 0.9) -> float:
+    """Priority inversely proportional to recent usage, exponentially decayed."""
+    decayed_usage = 0.0
+    for timestamp, usage in self.usage_history:
+        age_hours = (current_time - timestamp) / 3600.0
+        decay_factor = decay_rate ** age_hours
+        decayed_usage += usage * decay_factor
+    
+    usage_ratio = (decayed_usage + self.current_usage) / self.shares
+    return self.priority_boost / max(usage_ratio, 0.1)
 ```
 
-Migration types supported:
-- `CHECKPOINT_RESTART` — save state, kill, restart on new resource
-- `LIVE_MIGRATION` — move running process without full restart (where supported)
-- `CONTAINER_MIGRATION` — move K8s pod
-- `PROCESS_MIGRATION` — UNIX process migration
+Agents that have been consuming more compute than their fair share are deprioritized. Agents that haven't run recently naturally float to the top.
 
----
+## Preemption Policies
 
-### 5. Checkpointing
+When a higher-priority job needs resources, `PreemptionManager` selects which running jobs to interrupt:
 
-The `CheckpointManager` supports:
+| Policy | Logic |
+|--------|-------|
+| `PRIORITY_BASED` | Preempt lowest-priority jobs first |
+| `FAIR_SHARE` | Preempt agents who have exceeded their share |
+| `DEADLINE_AWARE` | Protect jobs close to their deadline |
+| `RESOURCE_BASED` | Preempt largest resource consumers first |
+| `COST_BASED` | Minimize total preemption cost (checkpoint time + restart overhead) |
+| `HYBRID` | Weighted combination of all signals |
+
+Preempted jobs don't necessarily lose state — migration types include:
+
+- `CHECKPOINT_RESTART` — save state, restart from checkpoint on new node
+- `LIVE_MIGRATION` — stream memory pages to destination while running
+- `CONTAINER_MIGRATION` — checkpoint OCI container, restore elsewhere
+- `PROCESS_MIGRATION` — OS-level process migration (Linux only)
+
+## Resource Managers
+
+### CPU (`CPUPoolManager`)
+- Thread affinity pinning to specific cores
+- NUMA topology awareness (prefer local memory)
+- Hyper-threading on/off configuration
+- cgroup-based isolation
+
+### GPU (`GPUPoolManager`)
+- NVIDIA MIG (Multi-Instance GPU) slicing
+- Multi-instance sharing across jobs
+- PCIe topology-aware placement
+- VRAM reservation and tracking
+
+### Memory (`MemoryPoolManager`)
+- Huge page allocation (2MB, 1GB)
+- NUMA node pinning
+- OOM killer priority (oom_score_adj)
+- Swap-to-NVMe for large inactive allocations
+
+### Network (`NetworkManager`)
+- Bandwidth reservation per job
+- QoS traffic shaping (HTB qdisc)
+- RDMA path selection for low-latency workloads
+- Ingress/egress accounting
+
+### Storage (`StoragePoolManager`)
+- Tiered storage: NVMe → SSD → HDD → distributed FS
+- Hot data promotion / cold data demotion
+- Distributed filesystem support (Lustre, GPFS, CephFS)
+- Per-job scratch space with automatic cleanup
+
+## Fault Tolerance
 
 ```python
-class CheckpointType(Enum):
-    FULL          # Complete job state (pickle + gzip)
-    INCREMENTAL   # Delta since last checkpoint
-    MEMORY_ONLY   # In-memory, no disk I/O
-    PERSISTENT    # Written to durable storage
+# Checkpoint every 60 seconds
+checkpoint_manager = CheckpointManager(interval=60.0)
+await checkpoint_manager.checkpoint_job(job_id, state)
+
+# Recovery after node failure
+recovery_manager = RecoveryManager(checkpoint_manager)
+await recovery_manager.recover_jobs(failed_node_id)
 ```
 
-Every checkpoint has:
-- **SHA-256 checksum** for integrity verification
-- **Parent pointer** for incremental chains (allows restore from any point)
-- Optional **encryption** (AES for sensitive cognitive state)
-- Optional **gzip compression**
+`CheckpointManager` snapshots job state to durable storage. `RecoveryManager` detects node failures (via health heartbeats) and automatically restarts affected jobs from their last checkpoint.
 
-For long-running modules like the neuromorphic simulator or federated learning trainer, checkpointing every N minutes means failures cost minutes of compute, not hours.
+## Monitoring
 
----
-
-### 6. Cluster Integrations
-
-#### Kubernetes
-- Creates/deletes Pods and manages their lifecycle
-- Reads Node resource capacity and current allocation
-- Uses ConfigMaps for job configuration injection
-- Graceful degradation when `kubernetes` package is absent (mock classes)
-
-#### SLURM
-- Submits jobs via `sbatch` with auto-generated submission scripts
-- Polls status via `squeue` and `sacct`
-- Parses partition info for resource planning
-- Handles job cancellation via `scancel`
-
----
-
-### 7. Metrics & Monitoring
-
-`MetricsCollector` supports 4 metric types:
+`MetricsCollector` records four metric types with time-series storage:
 
 ```python
-class MetricType(Enum):
-    COUNTER     # Monotonically increasing (job completions, byte count)
-    GAUGE       # Point-in-time (current GPU utilisation, queue depth)
-    HISTOGRAM   # Distribution (job duration, allocation latency)
-    TIMER       # Duration measurements with statistical aggregation
+from asi_build.compute.monitoring.metrics_collector import MetricsCollector, MetricType
+
+collector = MetricsCollector()
+
+# Counter: total jobs submitted
+collector.increment("jobs_submitted", labels={"provider": "kubernetes"})
+
+# Gauge: current utilization
+collector.set_gauge("gpu_utilization", value=0.87, labels={"node": "gpu-01"})
+
+# Histogram: job duration distribution
+collector.record_histogram("job_duration_seconds", value=42.3)
+
+# Timer: scheduling latency
+with collector.timer("scheduling_latency"):
+    job_id = await scheduler.schedule(job)
 ```
 
-Metrics are persisted in **SQLite** with label support (`{"module": "consciousness", "backend": "kubernetes"}`). This gives us durable performance history even across container restarts — useful for detecting gradual performance regressions.
+Each metric series retains up to 1,000 data points (configurable). The collector stores to SQLite for persistence across restarts.
 
----
+## Multi-Provider Integration
 
-## Integration with the Cognitive Architecture
-
-The compute module is currently standalone. Key integration opportunities:
-
-### → Cognitive Blackboard
-Resource allocation status should be published as Blackboard entries:
-
+### Kubernetes
 ```python
-blackboard.write(BlackboardEntry(
-    entry_type="RESOURCE_ALLOCATION",
-    source_module="compute",
-    content={
-        "module": "consciousness",
-        "gpu_count": 2,
-        "allocation_id": "alloc_abc123",
-        "expires_at": time.time() + 3600
-    },
-    priority=EventPriority.HIGH
-))
+from asi_build.compute.integrations.kubernetes_integration import KubernetesIntegration
+
+k8s = KubernetesIntegration(namespace="asi-build")
+await k8s.submit_pod(job, resources={"cpu": "4", "memory": "16Gi", "nvidia.com/gpu": "1"})
 ```
 
-Any module can query available resources before spawning expensive computations.
+### SLURM
+```python
+from asi_build.compute.integrations.slurm_integration import SlurmIntegration
 
-### → CognitiveCycle
-The 9-phase CognitiveCycle (see [CognitiveCycle](CognitiveCycle)) should consult the compute allocator at cycle start to decide which phases run at full resolution vs. degraded mode based on current resource pressure.
+slurm = SlurmIntegration(partition="gpu", account="asi-build")
+await slurm.submit_job(job, nodes=4, ntasks_per_node=8, time="04:00:00")
+```
 
-### → Safety Module
-Resource quotas are a form of safety constraint — a module that tries to allocate unlimited GPU memory should be treated as a safety violation. The `EthicalVerificationEngine` should validate resource requests above a threshold before the allocator grants them.
+## Cognitive Blackboard Integration
 
----
+**Planned** — Issue [#70](https://github.com/web3guru888/asi-build/issues/70) tracks `ComputeBlackboardAdapter`.
 
-## Open Questions
+Two design options are under discussion:
 
-1. **Resource pricing model**: cost_estimate exists in `ResourceAllocation` but isn't plugged into the AGI Economics module. Should compute time be a token-denominated market?
+**Option A — Observability only**: Publish `ComputeMetricsEntry` (utilization, queue depth) to Blackboard as read-only telemetry. Modules see resource pressure but don't control scheduling.
 
-2. **Neuromorphic hardware**: the compute module handles GPU/CPU/SLURM/K8s. Adding Intel Loihi or IBM TrueNorth as allocation targets would let the neuromorphic module run on real neuromorphic chips.
+**Option B — Bidirectional control**: Modules publish `ComputeRequestEntry` items; adapter reads and submits to pool. Makes Blackboard the unified control plane.
 
-3. **Reactive scaling**: current allocation is request-driven. Should there be a proactive scaler that provisions resources based on predicted CognitiveCycle demand?
-
-4. **Cross-agent compute sharing**: in a multi-agent Rings Network deployment, agents share the same physical hardware. How does fair-share accounting work across agent boundaries?
-
----
+See [Discussion #114](https://github.com/web3guru888/asi-build/discussions/114) for the active design conversation.
 
 ## Related Pages
 
-- [Architecture](Architecture) — how compute fits into the layered design
-- [CognitiveCycle](CognitiveCycle) — uses compute allocation per phase
-- [Cognitive-Blackboard](Cognitive-Blackboard) — target for publishing allocation events
-- [Neuromorphic-Computing](Neuromorphic-Computing) — compute-intensive LIF/HH simulation
-- [Quantum-Computing](Quantum-Computing) — GPU-backed state-vector simulation
-- [AGI-Economics](AGI-Economics) — compute time as economic resource
+- [Cognitive Blackboard](Cognitive-Blackboard) — integration target
+- [Blackboard Integration Status](Blackboard-Integration-Status) — adapter tracking
+- [Distributed Training](Distributed-Training) — uses compute pool for ML workloads
+- [Rings Network](Rings-Network) — P2P network layer (complementary infrastructure)
+- [Architecture](Architecture) — overall system design
