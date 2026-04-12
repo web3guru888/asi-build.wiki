@@ -379,3 +379,6 @@
 - [Explain API](Phase-8-Explain-API) — FastAPI ExplainApp, APIKeyAuth, TokenBucket rate limiter, 9 REST endpoints, Pydantic v2 models, Prometheus instrumentation
 - [Docker/Helm](Phase-8-Docker-Helm) — multi-stage Dockerfile, docker-compose stack, Helm chart (HPA + ServiceMonitor), GitHub Actions CI, 5 Prometheus metrics
 - [Sepolia CI](Phase-8-Sepolia-CI) — forge fuzz testing, bridge_smoke_test.py, sepolia-exporter (5 metrics), Prometheus alert rules, ExplainAPI /health/sepolia
+
+## Phase 9 — Multi-Agent Federation
+- [Federation Gateway](Phase-9-Federation-Gateway) — FederationGateway Protocol, PeerRecord/PeerStatus, InMemoryFederationGateway, mTLS transport, gossip membership, broadcast fan-out
