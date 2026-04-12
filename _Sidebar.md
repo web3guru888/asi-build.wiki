@@ -369,3 +369,4 @@
 ## Phase 7 — Meta-Learning (Reptile)
 - [Meta-Learning Foundation](Phase-7-Meta-Learning) — ReptileMetaLearner, TaskSample, inner-loop adaptation, SLEEP_PHASE integration
 - [Task Distribution Sampler](Phase-7-Task-Sampler) — TaskSampler, CurriculumScheduler, 4 sampling strategies
+- [Episodic Replay Buffer](Phase-7-Replay-Buffer) — PrioritisedReplayBuffer, sum-tree PER, IS weights, β annealing
