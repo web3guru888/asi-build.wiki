@@ -386,3 +386,6 @@
 - [Federated Task Router](Phase-9-Federated-Task-Router) — CapabilityFirstStrategy, ConsistentHashStrategy, AuctionStrategy, retry loop, FALLBACK semantics, PeerCapSnapshot, 5 Prometheus metrics
 - [Federated Consensus](Phase-9-Federated-Consensus) — Raft-lite leader election, ConsensusProposal/CommitCertificate, threshold-signature aggregation, commit_stream/abort_stream, 5 Prometheus metrics
 - [Federation Health Monitor](Phase-9-Federation-Health-Monitor) — ComponentScore/FederationHealthEvent/HealthMonitorSnapshot, weighted score (4 components), SSE stream, cluster circuit breaker, 5 Prometheus metrics
+
+## Phase 10 — Autonomous Goal Management
+- [Goal Registry](Phase-10-Goal-Registry) — GoalRegistry Protocol, Goal/GoalRecord/RegistrySnapshot, GoalStatus FSM (5 states), GoalPriority enum (5 levels), deadline eviction, 5 Prometheus metrics
