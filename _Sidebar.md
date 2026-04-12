@@ -150,6 +150,12 @@
   - [Synergy Metrics](Cognitive-Synergy#synergy-metrics-information-theory)
   - [Pattern ↔ Reasoning](Cognitive-Synergy#pattern--reasoning-synergy)
   - [Self-Organization](Cognitive-Synergy#self-organization)
+- [AGI Reproducibility](AGI-Reproducibility)
+  - [Experiment Tracking](AGI-Reproducibility#1-experiment-tracking)
+  - [AGSSL Language](AGI-Reproducibility#agi-safety-specification-language-agssl)
+  - [Theorem Provers](AGI-Reproducibility#provers)
+  - [Model Checker](AGI-Reproducibility#model-checker)
+  - [Runtime Monitor](AGI-Reproducibility#runtime-safety-monitor)
 
 ---
 
