@@ -351,3 +351,6 @@
 - [Discussions](https://github.com/web3guru888/asi-build/discussions)
 - [Issues](https://github.com/web3guru888/asi-build/issues)
 - [Releases](https://github.com/web3guru888/asi-build/releases)
+
+## Phase 6 — Continual Learning (EWC)
+- [EWC Foundation](Phase-6-EWC-Foundation) — FisherMatrix ABC, EWCRegulariser, InMemoryFisherStore
