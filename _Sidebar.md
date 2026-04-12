@@ -371,3 +371,4 @@
 - [Task Distribution Sampler](Phase-7-Task-Sampler) — TaskSampler, CurriculumScheduler, 4 sampling strategies
 - [Episodic Replay Buffer](Phase-7-Replay-Buffer) — PrioritisedReplayBuffer, sum-tree PER, IS weights, β annealing
 - [Hypernetwork Modulation](Phase-7-Hypernetwork) — HyperNetwork, ContextEncoder, HyperController, zero-shot context adaptation
+- [Sleep Phase Orchestrator](Phase-7-Sleep-Orchestrator) — SleepPhaseOrchestrator, AdaptationHook Protocol, CircuitBreaker, unified 9-step hook executor
