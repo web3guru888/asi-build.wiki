@@ -382,3 +382,4 @@
 
 ## Phase 9 — Multi-Agent Federation
 - [Federation Gateway](Phase-9-Federation-Gateway) — FederationGateway Protocol, PeerRecord/PeerStatus, InMemoryFederationGateway, mTLS transport, gossip membership, broadcast fan-out
+- [Federated Blackboard](Phase-9-Federated-Blackboard) — LamportClock, BlackboardEvent CRDT, InMemoryFederatedBlackboard, delta-sync, TTL eviction, subscriber async generators
