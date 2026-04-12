@@ -365,3 +365,6 @@
 - [EWC Integration](Phase-6-EWC-Integration) — Wire EWCRegulariser into STDPOnlineLearner
 - [Online Fisher Updates](Phase-6-Online-Fisher) — FisherAccumulator EMA, surrogate gradients, snapshot intervals
 - [Multi-task EWC](Phase-6-Multi-Task-EWC) — TaskRegistry, per-task Fisher matrices, TaskContextManager
+
+## Phase 7 — Meta-Learning (Reptile)
+- [Meta-Learning Foundation](Phase-7-Meta-Learning) — ReptileMetaLearner, TaskSample, inner-loop adaptation, SLEEP_PHASE integration
