@@ -177,6 +177,10 @@
   - [SSE Server](Kenny-Graph-MCP-Server#sse-server-kenny_graph_sse_serverpy)
   - [MCP Server](Kenny-Graph-MCP-Server#mcp-server-kenny_mcp_serverpy)
   - [Memgraph Toolbox](Kenny-Graph-MCP-Server#memgraph-toolbox)
+- [Integrations Module](Integrations-Module)
+  - [LangChain-Memgraph](Integrations-Module#1-langchain-memgraph-integration-langchain-memgraph)
+  - [MCP Server](Integrations-Module#2-mcp-server-for-memgraph-mcp-memgraph)
+  - [SQL Migration Agent](Integrations-Module#3-sql-to-memgraph-migration-agent-agents)
 
 ---
 
