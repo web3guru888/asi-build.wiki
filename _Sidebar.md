@@ -56,6 +56,11 @@
   - [Retry & Dead-Letter](MeshTaskQueue#retry-with-exponential-backoff)
   - [Blackboard Events](MeshTaskQueue#blackboard-event-map)
   - [CognitiveCycle Backpressure](MeshTaskQueue#cognitivecycle-backpressure)
+- [MeshResultAggregator](MeshResultAggregator)
+  - [Aggregation Strategies](MeshResultAggregator#aggregation-strategies)
+  - [Quorum & Timeout](MeshResultAggregator#quorum--timeout-behavior)
+  - [dissent_ratio Semantics](MeshResultAggregator#dissent_ratio-semantics)
+  - [Blackboard Integration](MeshResultAggregator#blackboard-integration)
 
 ---
 
