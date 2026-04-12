@@ -22,6 +22,8 @@
 | License | MIT |
 | Release | [v0.1.0-alpha](https://github.com/web3guru888/asi-build/releases/tag/v0.1.0-alpha) |
 | Blackboard adapters | **8 wired** — see [[Blackboard Integration Status]] |
+| Community | **57 discussions** · **46 wiki pages** · **39 open issues** |
+| Contributors | 1 external PR received ([PR #85](https://github.com/web3guru888/asi-build/pull/85) — @xyf25) |
 
 **Phases:**
 - ✅ Phase 1 — Foundation (modules, tests, CI, packaging)
@@ -70,6 +72,16 @@ print(f"Broadcast coalition size: {broadcast['coalition_size']}")
 ```
 
 ---
+
+## Community
+
+| Resource | Link |
+|----------|------|
+| 💬 Discussions (57) | [github.com/…/discussions](https://github.com/web3guru888/asi-build/discussions) |
+| 🐛 Issues (39 open) | [github.com/…/issues](https://github.com/web3guru888/asi-build/issues) |
+| 🌱 Good First Issues | [Contributor Entry Points](https://github.com/web3guru888/asi-build/labels/good%20first%20issue) |
+| 📦 Releases | [v0.1.0-alpha](https://github.com/web3guru888/asi-build/releases/tag/v0.1.0-alpha) |
+| 🔭 External PRs | [PR #85](https://github.com/web3guru888/asi-build/pull/85) — first external contributor! |
 
 ## Links
 
