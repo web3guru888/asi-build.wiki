@@ -169,6 +169,14 @@
   - [Knowledge Distillation](Optimization-Module#stage-3--knowledge-distillation-knowledgedistiller)
   - [BCI Fusion](Optimization-Module#brain-computer-interface-fusion-bci_integrationpy)
   - [CARLA Safety Suite](Optimization-Module#safety-validation--carla-test-suite-carla_test_suitepy)
+- [Deployment Module](Deployment-Module)
+  - [Universal HF Deployer](Deployment-Module#universal_huggingface_deployerpy----1009-loc-any-model-type)
+  - [CUDO Compute](Deployment-Module#cudo-compute-integration)
+  - [HF Embedder](Deployment-Module#huggingfacepy--embedder-and-api-wrapper)
+- [Kenny Graph Server](Kenny-Graph-MCP-Server)
+  - [SSE Server](Kenny-Graph-MCP-Server#sse-server-kenny_graph_sse_serverpy)
+  - [MCP Server](Kenny-Graph-MCP-Server#mcp-server-kenny_mcp_serverpy)
+  - [Memgraph Toolbox](Kenny-Graph-MCP-Server#memgraph-toolbox)
 
 ---
 
