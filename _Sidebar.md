@@ -26,6 +26,10 @@
   - [9-Phase Loop](CognitiveCycle#9-phase-architecture)
   - [Async IIT Φ](CognitiveCycle#option-b-async-worker-recommended)
   - [Safety Gate](CognitiveCycle#the-non-negotiable-safety-synchrony)
+- [Async Architecture](Async-Architecture)
+  - [AsyncBlackboardAdapter](Async-Architecture#asyncblackboardadapter)
+  - [Multi-Rate Scheduler](Async-Architecture#cognitivecyclescheduler)
+  - [Safety Middleware](Async-Architecture#safety-as-middleware-not-a-polled-adapter)
 
 ---
 
