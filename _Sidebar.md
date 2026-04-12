@@ -391,3 +391,4 @@
 - [Goal Registry](Phase-10-Goal-Registry) — GoalRegistry Protocol, Goal/GoalRecord/RegistrySnapshot, GoalStatus FSM (5 states), GoalPriority enum (5 levels), deadline eviction, 5 Prometheus metrics
 - [Goal Decomposer](Phase-10-Goal-Decomposer) — GoalDecomposer Protocol, SubTask+TaskGraph frozen dataclasses, 3 strategies (StripsLite/Linear/Parallel), DAG cycle detection, FederatedTaskRouter dispatch, 5 Prometheus metrics
 - [Plan Executor](Phase-10-Plan-Executor) — PlanExecutor Protocol, ExecutionState enum (6 states), SubTaskResult+PlanResult+ExecutorConfig, Kahn's topological waves, asyncio.Semaphore concurrency, exponential-backoff retry, RouterTaskDispatcher, 5 Prometheus metrics 🎉 100th page
+- [Execution Monitor](Phase-10-Execution-Monitor) — ExecutionMonitor Protocol, EventType enum (6 types), TaskProgress+MonitorView+MonitorConfig frozen dataclasses, async event queue, health scoring, stall detection, TTL eviction, 5 Prometheus metrics
