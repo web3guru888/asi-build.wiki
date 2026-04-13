@@ -417,3 +417,4 @@
 
 ## Phase 14 — Autonomous Code Synthesis
 - [Code Synthesiser](Phase-14-Code-Synthesiser) — CodeSynthesiser Protocol, SynthesisStrategy enum (GREEDY/BEAM/SAMPLE_TOP_K/SELF_REFINE), SynthesisRequest+SynthesisResult+SynthesiserConfig frozen dataclasses, InMemoryCodeSynthesiser _build_prompt/_self_refine critique loop/_call_llm httpx OpenAI-compatible, batch_synthesise asyncio.gather, CognitiveCycle._synthesis_step() integration, 5 Prometheus metrics
+- [Sandbox Runner](Phase-14-Sandbox-Runner) — SandboxRunner Protocol @runtime_checkable, ExecutionBackend enum (SUBPROCESS/DOCKER/WASM/NSJAIL), ResourceLimits+ExecutionRequest+ExecutionResult+SandboxConfig frozen dataclasses, SubprocessSandboxRunner _make_preexec resource stdlib+asyncio.wait_for timeout+batch_run asyncio.gather, CodeSynthesiser.synthesise(sandbox=) integration, 5 Prometheus metrics
