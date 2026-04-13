@@ -403,3 +403,4 @@
 
 ## Phase 12 — Distributed Coordination & Multi-Agent Collaboration
 - [Agent Registry](Phase-12-Agent-Registry) — AgentRegistry Protocol, AgentStatus FSM (AVAILABLE/BUSY/DRAINING/OFFLINE), AgentCapability+AgentRecord+RegistryConfig+RegistrySnapshot frozen dataclasses, InMemoryAgentRegistry asyncio.Lock, heartbeat eviction loop, find_by_capability FIFO sort, capability_index aggregation, 5 Prometheus metrics
+- [Negotiation Engine](Phase-12-Negotiation-Engine) — NegotiationEngine Protocol, NegotiationStatus FSM (OPEN→AWARDED/FAILED/CANCELLED), TaskOffer+Bid+NegotiationResult+NegotiationConfig frozen dataclasses, InMemoryNegotiationEngine _window_task asyncio.Event, BidStrategy Protocol (HighestScore/LowestLatency/Weighted α=0.7), AVAILABLE guard, TTL eviction, 5 Prometheus metrics
