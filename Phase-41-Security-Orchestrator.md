@@ -1,176 +1,102 @@
-# Phase 41.5 — Security Orchestrator
-
-> **Component**: `SecurityOrchestrator`
-> **Phase**: 41 — Adversarial Robustness & Security Intelligence
-> **Issue**: [#829](https://github.com/web3guru888/asi-build/issues/829)
-> **Status**: Specification Complete
+# Phase 41.5 — SecurityOrchestrator
 
 ## Overview
 
-The SecurityOrchestrator is the capstone of Phase 41, unifying all adversarial robustness components into a comprehensive security intelligence platform. It orchestrates attack simulation (41.1), robustness verification (41.2), adversarial training (41.3), and input sanitization (41.4) into an automated defense pipeline with threat detection, incident response, and continuous robustness monitoring.
+The **SecurityOrchestrator** is the Phase 41 capstone that integrates attack simulation (41.1), robustness verification (41.2), adversarial training (41.3), and input sanitization (41.4) into a comprehensive defense-in-depth security framework. It provides automated red-teaming, threat modeling, security auditing, and continuous robustness monitoring for deployed AI models.
 
 ## Architecture
 
 ```
-┌─────────────────────────────────────────────────────────────────────┐
-│                      SecurityOrchestrator (41.5)                     │
-│                                                                      │
-│  ┌──────────────────────────────────────────────────────────────┐   │
-│  │                    Threat Intelligence Engine                  │   │
-│  │  Attack pattern analysis • Threat scoring • Alert generation  │   │
-│  └──────────────────────────┬───────────────────────────────────┘   │
-│                              │                                       │
-│  ┌──────────┬────────────────┼────────────────┬──────────────────┐  │
-│  │  Attack  │  Robustness    │  Adversarial   │  Input           │  │
-│  │  Sim     │  Verifier      │  Trainer       │  Sanitizer       │  │
-│  │  (41.1)  │  (41.2)        │  (41.3)        │  (41.4)          │  │
-│  └────┬─────┘────┬───────────┘────┬───────────┘────┬─────────────┘  │
-│       │          │                │                │                 │
-│  ┌────▼──────────▼────────────────▼────────────────▼──────────────┐  │
-│  │                   Defense Coordination Layer                    │  │
-│  │  ┌────────────────┐ ┌─────────────────┐ ┌──────────────────┐  │  │
-│  │  │ Red Team       │ │ Blue Team       │ │ Purple Team      │  │  │
-│  │  │ Automation     │ │ Defense Chain   │ │ Continuous       │  │  │
-│  │  │                │ │                 │ │ Assessment       │  │  │
-│  │  │ Scheduled      │ │ Input → Detect  │ │ Attack ↔ Defend  │  │  │
-│  │  │ attack runs    │ │ → Sanitize →    │ │ feedback loop    │  │  │
-│  │  │ Model probing  │ │ Classify →      │ │ Drift detection  │  │  │
-│  │  └────────────────┘ │ Monitor         │ └──────────────────┘  │  │
-│  │                      └─────────────────┘                       │  │
-│  └────────────────────────────────────────────────────────────────┘  │
-│                                                                      │
-│  ┌──────────────────────────────────────────────────────────────┐   │
-│  │              Security Dashboard & Reporting                    │   │
-│  │  Robustness scores • Threat timeline • Compliance status       │   │
-│  └──────────────────────────────────────────────────────────────┘   │
-└─────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────┐
+│           SecurityOrchestrator                       │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌────────┐  │
+│  │Atk(41.1) │ │Ver(41.2) │ │Trn(41.3) │ │San(41.4│  │
+│  └────┬─────┘ └────┬─────┘ └────┬─────┘ └───┬────┘  │
+│       │             │            │            │       │
+│  ┌────┴─────────────┴────────────┴────────────┴──┐   │
+│  │          SecurityPipeline                     │   │
+│  │  -threat_model → assess → defend → verify     │   │
+│  └──────────────────┬────────────────────────────┘   │
+│  ┌──────────────────┴────────────────────────────┐   │
+│  │       RedTeamEngine                           │   │
+│  │  -automated_attacks  -adaptive_adversary      │   │
+│  │  -coverage_tracking  -vulnerability_report    │   │
+│  └──────────────────┬────────────────────────────┘   │
+│  ┌──────────────────┴────────────────────────────┐   │
+│  │       SecurityAuditor                         │   │
+│  │  -compliance_check  -risk_score               │   │
+│  │  -remediation_plan  -continuous_monitor       │   │
+│  └───────────────────────────────────────────────┘   │
+└──────────────────────────────────────────────────────┘
 ```
 
-## Core Operations
+## Security Pipeline
 
-### Red Team Automation
+| Phase | Component | Action | Output |
+|-------|----------|--------|--------|
+| 1. Threat Modeling | SecurityOrchestrator | Define threat model and attack surface | ThreatModel |
+| 2. Assessment | AdversarialAttackSimulator (41.1) | Run attack suite | VulnerabilityReport |
+| 3. Verification | RobustnessVerifier (41.2) | Compute certified bounds | CertificationReport |
+| 4. Hardening | AdversarialTrainer (41.3) | Train robust model | HardenedModel |
+| 5. Deployment | InputSanitizer (41.4) | Deploy with input validation | SecureDeployment |
+| 6. Monitoring | SecurityAuditor | Continuous robustness monitoring | AlertStream |
 
-Scheduled adversarial evaluation using the full attack suite:
+## Defense-in-Depth Layers
+
+| Layer | Defense | Component |
+|-------|--------|-----------|
+| 1 — Input | Sanitization + detection | InputSanitizer (41.4) |
+| 2 — Model | Adversarial training + certified | AdversarialTrainer (41.3) |
+| 3 — Output | Prediction confidence filtering | SecurityOrchestrator |
+| 4 — Monitor | Drift/attack detection | SecurityAuditor |
+
+## API Summary
 
 ```python
-async def run_red_team(model, test_data, policy):
-    reports = []
-    for attack_config in policy.required_attack_suites:
-        report = await attacker.evaluate_robustness(model, test_data, attack_config)
-        reports.append(report)
-        
-        if report.robust_accuracy < policy.alert_thresholds['high']:
-            await create_threat_event(level='high', attack=attack_config.method)
-    return reports
-```
-
-### Blue Team Defense Chain
-
-Multi-layered defense for production inference:
-
-```
-Input → InputSanitizer Detection → InputSanitizer Sanitization
-      → Model Inference → Output Verification → Response
-```
-
-### Purple Team Feedback Loop
-
-Continuous adversarial improvement:
-
-```
-Iteration 1: Assess → 45% robust accuracy
-Iteration 2: Retrain (TRADES) → 52% robust accuracy
-Iteration 3: Stronger attacks (AutoAttack) → 48% robust accuracy
-Iteration 4: Retrain (TRADES+AWP) → 55% robust accuracy
-Iteration 5: Final assessment → converged at 54%
-```
-
-## Security Scoring
-
-Composite score (0-100):
-
-| Component | Weight | Metric |
-|-----------|--------|--------|
-| Empirical Robustness | 40% | Min robust accuracy across required attacks |
-| Certified Robustness | 30% | Certified accuracy at policy ε |
-| Detection Capability | 30% | AUROC of adversarial detection |
-
-**Score thresholds:** 90+ Excellent, 70-89 Good, 50-69 Fair, 30-49 Poor, <30 Critical
-
-## Threat Intelligence
-
-- **Attack frequency trends** — detect escalation patterns
-- **Vulnerability clustering** — identify systematically weak components
-- **Transferability patterns** — track cross-model vulnerability correlation
-- **Drift detection** — alert when robustness degrades over model updates
-
-## Policy Compliance
-
-```yaml
-policy:
-  min_robust_accuracy: 0.40
-  min_certified_radius: 0.25
-  max_detection_fpr: 0.05
-  required_attacks: [autoattack, pgd, cw]
-  retraining_trigger: -0.05
-```
-
-## API Reference
-
-```typescript
-interface SecurityOrchestrator {
-  assessModel(model: Model, testData: DataLoader, policy: SecurityPolicy): Promise<SecurityAssessment>;
-  runRedTeam(model: Model, testData: DataLoader, attacks: AttackConfig[]): Promise<RobustnessReport[]>;
-  deployDefenseChain(model: Model, sanitizerConfig: SanitizationConfig): DefenseChain;
-  runPurpleTeam(model: Model, trainData: DataLoader, testData: DataLoader, iterations: number): AsyncIterable<SecurityAssessment>;
-  monitorInference(model: Model, input: Tensor): Promise<{prediction: Tensor, threats: ThreatEvent[]}>;
-  recommendRetraining(assessment: SecurityAssessment, policy: SecurityPolicy): RetrainingRecommendation | null;
-  generateReport(assessment: SecurityAssessment): Promise<string>;
-}
+class SecurityOrchestratorProtocol(Protocol):
+    async def security_audit(model, dataset, config) -> SecurityAuditReport
+    async def red_team(model, config) -> RedTeamReport
+    async def harden_model(model, train_data, config) -> HardenedModel
+    async def deploy_secure(model, config) -> SecureDeployment
+    async def monitor(deployment, config) -> MonitoringStream
+    async def generate_threat_model(model, deployment_context) -> ThreatModel
+    async def risk_score(model, audit_report) -> float
 ```
 
 ## Configuration
 
-```yaml
-security_orchestrator:
-  red_team:
-    schedule: "0 0 * * 0"          # weekly
-    sample_size: 1000
-  blue_team:
-    defense_chain: ["input_sanitizer", "feature_squeezing_detect", "model_inference"]
-  purple_team:
-    iterations: 5
-    attack_budget_increase: 1.2
-  monitoring:
-    enabled: true
-    burst_threshold: 0.10
-    burst_window_seconds: 300
-  reporting:
-    format: "markdown"
-    retention_days: 90
+```python
+@dataclass(frozen=True)
+class SecurityConfig:
+    threat_model: str = "linf_8_255"  # linf_8_255 | l2_0.5 | custom
+    attack_suite: list[str] = ("pgd", "auto_attack", "cw")
+    verification_method: str = "crown_ibp"
+    training_method: str = "trades"
+    sanitization_methods: list[str] = ("jpeg", "spatial")
+    red_team_budget: int = 10000     # total attack iterations
+    monitoring_interval_s: float = 60.0
+    alert_threshold: float = 0.1     # accuracy drop threshold
+    auto_retrain: bool = False
 ```
 
 ## Integration Points
 
-| Component | Role |
-|-----------|------|
-| AttackSimulator (41.1) | Red team attack generation |
-| RobustnessVerifier (41.2) | Certified robustness in assessments |
-| AdversarialTrainer (41.3) | Automated retraining pipeline |
-| InputSanitizer (41.4) | Blue team defense chain |
-| CausalReasoning (40.x) | Root-cause analysis of vulnerabilities |
-| Explainability (39.x) | Explain attack success and defense decisions |
-| FederatedLearning (38.x) | Byzantine-robust aggregation |
-| Ethics (31.x) | Responsible disclosure and dual-use policy |
+- **Phase 41.1 AdversarialAttackSimulator** — attack generation
+- **Phase 41.2 RobustnessVerifier** — formal verification
+- **Phase 41.3 AdversarialTrainer** — model hardening
+- **Phase 41.4 InputSanitizer** — runtime defense
+- **Phase 40.5 CausalOrchestrator** — causal security analysis
 
 ## References
 
-- Goodfellow et al. (2015) — FGSM
-- Madry et al. (2018) — PGD Adversarial Training
-- Carlini & Wagner (2017) — C&W Attack
-- Cohen et al. (2019) — Randomized Smoothing
-- Zhang et al. (2019) — TRADES
-- Xu et al. (2018) — Feature Squeezing
-- Croce & Hein (2020) — AutoAttack
-- Tramèr et al. (2020) — On Adaptive Attacks
-- Biggio & Roli (2018) — Wild Patterns Survey
+- Madry et al. (2018) — *Towards Deep Learning Models Resistant to Adversarial Attacks*
+- Croce & Hein (2020) — *Reliable Evaluation of Adversarial Robustness with an Ensemble of Attacks*
+- Carlini et al. (2019) — *On Evaluating Adversarial Robustness*
+- Biggio & Roli (2018) — *Wild Patterns: Ten Years After the Rise of Adversarial Machine Learning*
+
+## Related
+
+- Issue: [#829](https://github.com/web3guru888/asi-build/issues/829)
+- Show & Tell: [#838](https://github.com/web3guru888/asi-build/discussions/838)
+- Q&A: [#839](https://github.com/web3guru888/asi-build/discussions/839)
+- Planning: [#824](https://github.com/web3guru888/asi-build/discussions/824)

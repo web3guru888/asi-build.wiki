@@ -2,79 +2,64 @@
 
 ## Overview
 
-The `ParticleSwarmOptimizer` implements Particle Swarm Optimization (PSO) — a population-based stochastic optimization technique inspired by the social behavior of bird flocking and fish schooling (Kennedy & Eberhart 1995). Each particle represents a candidate solution that adjusts its trajectory based on its own best-known position and the swarm's best-known position.
-
-This module supports single-objective PSO with inertia weight (Shi & Eberhart 1998), constriction factor (Clerc & Kennedy 2002), velocity clamping, and multi-objective PSO (MOPSO) with Pareto archive (Coello Coello et al. 2004).
+The **ParticleSwarmOptimizer** implements Particle Swarm Optimization (PSO) following Kennedy & Eberhart (1995), with extensions including inertia weight adaptation (Shi & Eberhart 1998), constriction coefficients (Clerc & Kennedy 2002), and Multi-Objective PSO (MOPSO) with external archive.
 
 ## Architecture
 
 ```
-┌───────────────────────────────────────────────┐
-│            ParticleSwarmOptimizer              │
-│                                               │
-│  ┌───────────────┐  ┌─────────────────────┐   │
-│  │  Particle      │  │  VelocityUpdater    │   │
-│  │  position/vel  │  │  ω, c₁, c₂, χ      │   │
-│  │  pbest/fitness │  │  velocity clamping   │   │
-│  └───────┬───────┘  └──────────┬──────────┘   │
+┌──────────────────────────────────────────────┐
+│          ParticleSwarmOptimizer               │
+│  ┌────────────────┐  ┌──────────────────┐    │
+│  │ ParticleState   │  │ VelocityUpdater  │    │
+│  │ -position       │  │ -inertia_weight  │    │
+│  │ -velocity       │  │ -cognitive_coeff │    │
+│  │ -personal_best  │  │ -social_coeff    │    │
+│  └───────┬────────┘  └────────┬─────────┘    │
 │          │                     │               │
-│  ┌───────▼─────────────────────▼──────────┐   │
-│  │         SwarmState                      │   │
-│  │  particles + gbest + convergence        │   │
-│  └────────────────────┬───────────────────┘   │
-│                       │                       │
-│  ┌────────────────────▼───────────────────┐   │
-│  │  ParetoArchive (MOPSO)                 │   │
-│  │  non-dominated set + hypercube grid     │   │
-│  └────────────────────────────────────────┘   │
-└───────────────────────────────────────────────┘
+│  ┌───────┴─────────────────────┴──────┐       │
+│  │        SwarmTopology               │       │
+│  │  -Global  -Ring  -VonNeumann       │       │
+│  └───────────────┬────────────────────┘       │
+│  ┌───────────────┴────────────────────┐       │
+│  │     ConstrictionFactor             │       │
+│  │  -Clerc χ  -Adaptive  -Linear     │       │
+│  └────────────────────────────────────┘       │
+└──────────────────────────────────────────────┘
 ```
 
-## Core Algorithm
+## Velocity Update Equations
 
-### Velocity Update
+| Variant | Equation | Key Parameters |
+|---------|----------|---------------|
+| Canonical PSO | v = w·v + c₁r₁(pbest-x) + c₂r₂(gbest-x) | w=0.729, c₁=c₂=1.49445 |
+| Constriction | v = χ[v + c₁r₁(pbest-x) + c₂r₂(gbest-x)] | χ=0.7298 |
+| Adaptive Inertia | w = w_max - (w_max-w_min)·t/T | w∈[0.4, 0.9] |
 
-```
-v_i(t+1) = ω·v_i(t) + c₁·r₁·(pbest_i − x_i) + c₂·r₂·(gbest − x_i)
-x_i(t+1) = x_i(t) + v_i(t+1)
-```
+## API Reference
 
-### Constriction Factor
-
-When φ = c₁ + c₂ > 4: `χ = 2κ / |2 − φ − √(φ² − 4φ)|`
-
-## API
-
-| Method | Signature | Description |
-|--------|-----------|-------------|
-| `initialize_swarm` | `(config: PSOConfig) → SwarmState` | Create initial random swarm |
-| `update_velocities` | `(state, config) → SwarmState` | Apply velocity update equation |
-| `update_positions` | `(state, config) → SwarmState` | Move particles, enforce bounds |
-| `evaluate_fitness` | `(state, objective) → SwarmState` | Evaluate objective function |
-| `update_bests` | `(state) → SwarmState` | Update personal and global bests |
-| `step` | `(state, config, objective) → SwarmState` | Single PSO iteration |
-| `optimize` | `(config, objective) → SwarmState` | Full optimization loop |
-| `get_pareto_front` | `(state) → list[ndarray]` | MOPSO Pareto front extraction |
+| Method | Parameters | Returns |
+|--------|-----------|---------|
+| `optimize(objective, bounds, n_particles)` | Callable, List[Tuple], int | OptimizationResult |
+| `update_velocity(particle, gbest)` | Particle, np.ndarray | np.ndarray |
+| `update_position(particle)` | Particle | np.ndarray |
+| `select_neighbors(particle, topology)` | Particle, Topology | List[Particle] |
 
 ## Configuration
 
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `swarm_size` | int | 50 | Number of particles |
-| `inertia_weight` | float | 0.9→0.4 | Linear decay momentum |
-| `cognitive_coeff` | float | 2.0 | Personal best attraction c₁ |
-| `social_coeff` | float | 2.0 | Global best attraction c₂ |
-| `velocity_clamp` | float\|None | None | Vmax per dimension |
-| `constriction_factor` | float\|None | None | χ (replaces ω if set) |
-| `max_iterations` | int | 1000 | Termination limit |
+```yaml
+pso:
+  n_particles: 50
+  max_iterations: 1000
+  inertia_weight: 0.729
+  cognitive_coefficient: 1.49445
+  social_coefficient: 1.49445
+  topology: "global"  # global | ring | von_neumann
+  velocity_clamp: [-5.0, 5.0]
+```
 
 ## References
 
-1. Kennedy & Eberhart (1995) — Particle swarm optimization. IEEE ICNN.
-2. Shi & Eberhart (1998) — Modified PSO with inertia weight. IEEE WCCI.
-3. Clerc & Kennedy (2002) — Particle swarm explosion, stability, convergence. IEEE TEC.
-4. Coello Coello, Pulido & Lechuga (2004) — MOPSO. IEEE TEC.
-5. Engelbrecht (2005) — Fundamentals of Computational Swarm Intelligence. Wiley.
-
----
-*Issue: #755 | Discussions: #760 (S&T), #761 (Q&A)*
+- Kennedy & Eberhart, "Particle Swarm Optimization" (ICNN 1995)
+- Clerc & Kennedy, "The Particle Swarm — Explosion, Stability, and Convergence" (IEEE TEC 2002)
+- Shi & Eberhart, "Modified Particle Swarm Optimizer" (IEEE ICEC 1998)
+- Coello et al., "Handling Multiple Objectives with PSO" (IEEE TEC 2004)
