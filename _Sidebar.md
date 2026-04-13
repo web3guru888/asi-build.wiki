@@ -445,3 +445,4 @@
 
 ## Phase 18 — Distributed Temporal Cognition
 - [HorizonPlanner](Phase-18-Horizon-Planner) — HorizonPlanner Protocol @runtime_checkable, PlanningHorizon enum (SHORT ≤10 s / MEDIUM ≤5 min / LONG >5 min), HorizonBucket+HorizonConfig frozen dataclasses, PriorityHorizonPlanner (asyncio.Lock+per-horizon min-heaps+EDF drain+rebalance promotion/demotion), NullHorizonPlanner no-op, make_horizon_planner() factory, 5 Prometheus metrics **(18.1)**
+- [MemoryConsolidator](Phase-18-Memory-Consolidator) — MemoryConsolidator Protocol @runtime_checkable, ConsolidationStrategy enum (RECENCY/FREQUENCY/SURPRISE/HYBRID), EpisodicTrace+SemanticPattern+ConsolidatorConfig frozen dataclasses, AsyncMemoryConsolidator (background asyncio.Task, sweep+score+centroid extraction, asyncio.Lock per-sweep, dry_run mode, start/stop lifecycle), NullMemoryConsolidator no-op, make_memory_consolidator() factory, 5 Prometheus metrics **(18.2)**
